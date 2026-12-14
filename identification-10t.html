@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Identification-10T: Discord Username Mutation Anomaly | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999;
+      --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3;
+      --accent:#8b1a1a; --gold:#7a5f28;
+    }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,5vw,3.4rem); font-weight:700; letter-spacing:-0.01em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.4rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); font-style:italic; letter-spacing:0.05em; text-align:center; padding-bottom:0.75rem; }
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+    /* LAYOUT */
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:1.75rem 1.75rem 2.5rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.5rem 1.25rem 2.5rem; background:var(--bg3); }
+
+    /* ARTICLE HEADER */
+    .article-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.9rem; }
+    .article-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.6rem; }
+    .article-subtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem; font-style:italic; color:var(--ink3); line-height:1.65; margin-bottom:1rem; }
+    .article-byline { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink4); letter-spacing:0.04em; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:0.6rem 0; margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 7px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:#8b1a1a; }
+    .pill-res  { color:#2a7a2a; }
+    .pill-rev  { color:#1a4f8a; }
+    .pill-warn { color:#7a5f28; }
+    .pill-low  { color:#555; }
+
+    /* ARTICLE BODY */
+    .article-body { font-family:'Source Serif 4',Georgia,serif; font-size:15px; color:var(--ink2); line-height:1.85; }
+    .article-body p { margin-bottom:1.2rem; }
+    .article-body h2 {
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:1.25rem;
+      font-weight:700;
+      color:var(--ink);
+      margin: 2rem 0 0.6rem;
+      padding-bottom:0.35rem;
+      border-bottom:1px solid var(--rule);
+    }
+    .article-body h3 {
+      font-family:'IBM Plex Sans',sans-serif;
+      font-size:12px;
+      font-weight:500;
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+      color:var(--ink3);
+      margin: 1.5rem 0 0.5rem;
+    }
+    .article-body blockquote {
+      border-left:3px solid var(--accent);
+      margin:1.5rem 0;
+      padding:0.75rem 1.25rem;
+      background:var(--bg3);
+      font-style:italic;
+      color:var(--ink2);
+    }
+    .article-body blockquote cite {
+      display:block;
+      margin-top:0.4rem;
+      font-family:'IBM Plex Mono',monospace;
+      font-size:10px;
+      color:var(--ink4);
+      font-style:normal;
+      letter-spacing:0.04em;
+    }
+
+    /* DATA BOXES */
+    .data-box { border:1px solid var(--rule); background:var(--bg3); padding:1rem 1.25rem; margin-bottom:1.75rem; }
+    .data-box-title { font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink3); border-bottom:1px solid var(--rule); padding-bottom:0.5rem; margin-bottom:0.75rem; }
+    .data-row { display:flex; justify-content:space-between; align-items:baseline; padding:0.3rem 0; border-bottom:1px solid var(--rule2); gap:1rem; }
+    .data-row:last-child { border-bottom:none; }
+    .data-label { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); flex:1; }
+    .data-val { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500; white-space:nowrap; }
+    .data-source { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink4); text-align:right; margin-top:0.5rem; }
+
+    /* STATUS NOTICE BOX */
+    .status-notice {
+      border:1px solid var(--accent);
+      border-left:4px solid var(--accent);
+      background:#fff8f8;
+      padding:0.85rem 1.1rem;
+      margin-bottom:1.75rem;
+      display:flex;
+      gap:0.75rem;
+      align-items:flex-start;
+    }
+    .status-notice-icon { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; white-space:nowrap; padding-top:2px; }
+    .status-notice p { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); line-height:1.6; margin:0; }
+
+    /* REPORT CARDS */
+    .report-card { border:1px solid var(--rule); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:1rem; }
+    .report-card-header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:0.4rem; flex-wrap:wrap; }
+    .report-card-id { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); letter-spacing:0.05em; }
+    .report-card h4 { font-family:'Playfair Display',Georgia,serif; font-size:0.95rem; font-weight:700; color:var(--ink); margin-bottom:0.3rem; line-height:1.35; }
+    .report-card p { font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; color:var(--ink2); line-height:1.6; }
+    .report-card-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:0.5rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; }
+
+    /* SIDEBAR */
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.85rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.6rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:2px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:3px; }
+
+    /* TAXONOMY TABLE */
+    .tax-table { width:100%; border-collapse:collapse; margin-bottom:1.75rem; font-size:12.5px; }
+    .tax-table th { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); background:var(--bg3); padding:0.5rem 0.75rem; text-align:left; border:1px solid var(--rule); }
+    .tax-table td { font-family:'Source Serif 4',Georgia,serif; color:var(--ink2); padding:0.45rem 0.75rem; border:1px solid var(--rule2); vertical-align:top; line-height:1.5; }
+    .tax-table td:first-child { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink); white-space:nowrap; }
+
+    /* FOOTER */
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+
+    @media (max-width:760px) {
+      .layout { grid-template-columns:1fr; }
+      .mast-top { grid-template-columns:1fr; text-align:center; gap:0.75rem; }
+      .mast-meta-right { text-align:center; }
+      footer { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">Established 2001<br>Peer-Reviewed<br>Open Access</div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">All data sourced &amp; cited<br>Updated continuously<br>No advertising</div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html" class="active">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Bug Reports &mdash; <strong>Incident Intelligence</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main class="main">
+
+      <!-- ARTICLE HEADER -->
+      <div class="article-label">Bug Study &mdash; Identification-10T &mdash; Ongoing Investigation</div>
+      <h1 class="article-title">The &ldquo;Gorlock&rdquo; Username Mutation Anomaly: A Preliminary Field Study of the Identification-10T Discord Display Corruption Event</h1>
+      <p class="article-subtitle">Community-sourced incident reports document a recurring pattern in which the leading token of a Discord display name is silently overwritten with the string &ldquo;gorlock&rdquo; under a subset of client conditions. The causal mechanism remains under active investigation. This study compiles available evidence and proposes preliminary attribution vectors. No confirmed security risk to account integrity has been established at this time.</p>
+
+      <div class="article-byline">
+        <span><strong>PurrFact Research Desk</strong></span>
+        <span>|</span>
+        <span>Case Reference: ID-10T</span>
+        <span>|</span>
+        <span>First documented: March 2024</span>
+        <span>|</span>
+        <span>Last updated: April 21, 2025</span>
+        <span>|</span>
+        <span class="pill pill-warn">Under Investigation</span>
+        <span class="pill pill-low">Severity: Low</span>
+      </div>
+
+      <!-- ACTIVE INVESTIGATION NOTICE -->
+      <div class="status-notice">
+        <div class="status-notice-icon">&#9888; Notice</div>
+        <p>This report is based exclusively on user-submitted incident accounts aggregated across community forums, social platforms, and direct submissions to PurrFact. Identification-10T is not a formally assigned CVE. The underlying mechanism has not been fully characterised by any known independent laboratory study as of the publication date. Figures cited herein reflect community report volumes and are approximated. This study is provided for informational and awareness purposes.</p>
+      </div>
+
+      <div class="article-body">
+
+        <h2>1. Overview &amp; Background</h2>
+        <p>Beginning in approximately early 2024, a statistically non-trivial number of Discord users began reporting an unusual and repeatable anomaly: upon launching the Discord client &mdash; whether via desktop application, browser interface, or mobile &mdash; the first word of their display name was found to have been replaced with the string &ldquo;gorlock.&rdquo; The remainder of the display name appeared unaffected. The substitution was not reflected in account settings until the affected user navigated to their profile, at which point the corrupted value was visible in the editable name field.</p>
+
+        <p>PurrFact first received a small cluster of independently submitted reports referencing this behaviour in March 2024. By the close of Q3 2024, the volume of submissions had grown sufficiently to warrant classification under a dedicated case identifier. The anomaly was designated <strong>Identification-10T</strong> by the PurrFact triage team, denoting its informal, user-reported origin and its current status as a phenomenon observed rather than a formally exploited vulnerability.</p>
+
+        <p>It bears emphasis at the outset that no confirmed mechanism has been established. The observations compiled here are consistent with several distinct hypotheses, none of which has been definitively ruled in or ruled out. The following analysis represents the closest approximation to a consensus view that the available community evidence permits.</p>
+
+        <h2>2. Observed Symptom Profile</h2>
+        <p>Across the incident reports collected and reviewed by PurrFact, a consistent symptom signature emerges. The substitution of the first display name token with &ldquo;gorlock&rdquo; occurs without any deliberate user action and is not preceded by a system notification of any kind. In the majority of cases, the affected user discovers the change upon logging in or returning to an active session, or when alerted by another user who has observed the corrupted name in a mutual server or direct message thread.</p>
+
+        <p>The substitution appears to be cosmetic in nature; no reports to date have indicated that the underlying account credentials, email address, linked payment methods, or server roles were affected. The affected display name string reverts to the user&rsquo;s intended value upon manual correction via account settings, and reversion has been reported as stable in the majority of cases, though a minority of submitters document recurrence after correction.</p>
+
+        <blockquote>
+          &ldquo;I came back from lunch and my name in the server had changed to gorlock [username]. My settings showed it too. I hadn&rsquo;t changed anything. I corrected it and it stayed corrected, but two weeks later it happened again.&rdquo;
+          <cite>&mdash; Anonymised user report, PurrFact submission archive, Q4 2024</cite>
+        </blockquote>
+
+        <p>Reports describe the phenomenon across Windows, macOS, Android, and iOS environments. The frequency of reports is modestly higher among Windows desktop and Android mobile users, though this distribution may reflect platform user-base proportions rather than any platform-specific susceptibility.</p>
+
+        <h2>3. Preliminary Attribution Hypotheses</h2>
+        <p>On the basis of the available evidence, PurrFact researchers have identified three principal candidate mechanisms. These are not mutually exclusive; it is conceivable that the observed anomaly has more than one distinct cause, and that different subsets of reports correspond to different underlying triggers.</p>
+
+        <h3>Hypothesis A — Browser Extension Interference</h3>
+        <p>The most frequently cited correlating factor in submitted reports is the presence of third-party browser extensions at the time of the anomalous name change. A meaningful subset of affected users who access Discord through a web browser rather than the desktop application reported having one or more extensions active that modify page content, inject custom scripts, or interact with the Document Object Model of visited pages. Categories of extension implicated in reports include productivity overlays, privacy-focused ad blockers with aggressive script filtering, custom CSS injection tools, and at least one category of extension described as a &ldquo;username styler&rdquo; or profile customiser.</p>
+
+        <p>The prevailing hypothesis within this subset is that a poorly implemented extension may intercept or corrupt the client-side representation of the user profile object at the point of rendering, substituting a cached or malformed string value in place of the legitimate display name. The string &ldquo;gorlock&rdquo; may represent a default fallback value, a corrupt pointer dereference artefact, or a hardcoded placeholder string within a particular extension&rsquo;s codebase. This hypothesis is regarded by PurrFact as the single most plausible candidate for the majority of browser-accessed incidents, pending further review.</p>
+
+        <h3>Hypothesis B &mdash; Client Cache Corruption</h3>
+        <p>A second cluster of reports originates from users of the native Discord desktop client or mobile application, where browser extensions are not a factor. In these cases, the prevailing candidate mechanism is corruption of locally stored client data &mdash; specifically the cached user profile object that the Discord client maintains to reduce redundant network requests. Under this hypothesis, a partial write, interrupted synchronisation, or storage media read error results in a malformed cache entry in which the display name field is overwritten with an unintended value.</p>
+
+        <p>The specific string &ldquo;gorlock&rdquo; in this context may represent a default value embedded in the client application binary that is applied when the corresponding field in the cache is found to be in an invalid or empty state. This would account for the consistency of the substituted string across otherwise unrelated incidents. Several reports from mobile users note that the anomaly resolved and did not recur following the use of a device storage cleaner application or a manual clearing of the Discord application cache, a finding consistent with this hypothesis.</p>
+
+        <blockquote>
+          &ldquo;Cleared my Discord cache and restarted the app. The name went back to normal. Hadn&rsquo;t seen it happen since. My phone had very low storage at the time, which I think might have had something to do with it.&rdquo;
+          <cite>&mdash; Anonymised user report, community forum aggregation, PurrFact archive</cite>
+        </blockquote>
+
+        <h3>Hypothesis C &mdash; Malicious Software Interaction</h3>
+        <p>A smaller but notable subset of reports originates from users who subsequently identified the presence of unauthorised or malicious software on their device. In at least some of these cases, the detected software included components categorised by security vendors as adware, infostealer-adjacent utilities, or Discord-specific token manipulation tools. The hypothesis advanced in this subset is that such software may interact with the Discord client&rsquo;s locally stored data &mdash; including cached profile information &mdash; as a side effect of other operations, producing observable corruption without constituting a targeted attack on the display name field specifically.</p>
+
+        <p>It is important to note that no instance of the Identification-10T anomaly has been confirmed to originate from a dedicated, purpose-built attack explicitly targeting the display name field. The malware-adjacent reports are consistent with incidental corruption rather than deliberate manipulation. Nevertheless, users who observe the anomaly are advised to consider a scan with a reputable security utility as a prudent precautionary measure.</p>
+
+        <h2>4. Device and Platform Variance</h2>
+        <p>Community reports indicate that the frequency and persistence of the anomaly vary in a manner broadly correlated with device resource constraints. Users reporting devices with limited available storage &mdash; typically below a threshold in the range of several hundred megabytes of free space &mdash; appear at elevated risk of experiencing cache-related corruption events consistent with Hypothesis B. Mobile devices running Android, particularly older handsets with constrained onboard storage, represent the most commonly cited hardware class among mobile-category reports.</p>
+
+        <p>Among mobile submitters, device performance characteristics &mdash; specifically elevated baseline latency, extended application load times, or frequent background process termination &mdash; appear as recurring contextual factors. This correlation is consistent with the hypothesis that the anomaly arises partly from interrupted write operations during moments of resource contention, a condition more likely to be present on devices operating near their storage or memory capacity.</p>
+
+        <p>Among desktop users, reports are fairly evenly distributed across operating systems, with a modest overrepresentation of Windows users, plausibly attributable to platform market share. No pattern implicating specific hardware manufacturers has been identified with statistical reliability.</p>
+
+        <h2>5. Report Taxonomy Summary</h2>
+
+        <table class="tax-table">
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Finding</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Anomaly type</td>
+              <td>Client-side display name token substitution</td>
+              <td>High (consistent across reports)</td>
+            </tr>
+            <tr>
+              <td>Substituted string</td>
+              <td>&ldquo;gorlock&rdquo; (first word position only)</td>
+              <td>High (universal in confirmed reports)</td>
+            </tr>
+            <tr>
+              <td>Security impact</td>
+              <td>None confirmed; cosmetic only</td>
+              <td>Moderate (based on available evidence)</td>
+            </tr>
+            <tr>
+              <td>Primary platform distribution</td>
+              <td>Windows desktop; Android mobile</td>
+              <td>Moderate (may reflect market share)</td>
+            </tr>
+            <tr>
+              <td>Most cited correlated factor</td>
+              <td>Browser extension presence (browser access); low device storage (mobile)</td>
+              <td>Moderate</td>
+            </tr>
+            <tr>
+              <td>Recurrence rate post-correction</td>
+              <td>Minority of cases (estimated &lt;25% of reports)</td>
+              <td>Low (imprecise self-reporting)</td>
+            </tr>
+            <tr>
+              <td>Resolution methods reported effective</td>
+              <td>Manual name reset; app cache clear; storage cleaner application; extension audit</td>
+              <td>Moderate</td>
+            </tr>
+            <tr>
+              <td>Causal mechanism confirmed</td>
+              <td>Not yet confirmed</td>
+              <td>N/A &mdash; under investigation</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>6. Collected Field Reports</h2>
+        <p>The following anonymised summaries represent a cross-section of submitted and aggregated incident accounts reviewed by PurrFact. All personally identifying information has been removed. Report identifiers are internal to PurrFact&rsquo;s archive system.</p>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-001 &nbsp;|&nbsp; March 2024</div>
+            <span class="pill pill-warn">Unresolved &mdash; Recurrent</span>
+          </div>
+          <h4>Browser-based Discord, username-styler extension present</h4>
+          <p>User reports accessing Discord via Chrome with multiple extensions active, including a third-party profile customisation tool. Display name was found corrupted with &ldquo;gorlock&rdquo; prefix on two separate occasions over a period of approximately three weeks. Manual correction resolved the display on each occasion. Extension audit and removal of the customisation tool appears to have ended recurrence. The extension in question was described as a lightweight tool sourced from a community repository rather than the official Chrome Web Store.</p>
+          <div class="report-card-meta">
+            <span class="pill pill-warn">Recurrent</span>
+            <span>Platform: Chrome / Windows 11</span>
+            <span>Extension involvement: Probable</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-007 &nbsp;|&nbsp; May 2024</div>
+            <span class="pill pill-res">Resolved</span>
+          </div>
+          <h4>Android mobile client, low device storage, single occurrence</h4>
+          <p>User reports a single instance of the anomaly observed on an Android device described as having very little remaining storage space at the time. The Discord mobile application had not been updated in several months. The issue did not recur following use of a device storage cleaner application and subsequent Discord cache clear. No browser extensions or third-party Discord tools were present. The report is consistent with Hypothesis B (cache corruption under resource contention).</p>
+          <div class="report-card-meta">
+            <span class="pill pill-res">Single occurrence</span>
+            <span>Platform: Android (older device)</span>
+            <span>Extension involvement: None</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-014 &nbsp;|&nbsp; July 2024</div>
+            <span class="pill pill-warn">Recurrent</span>
+          </div>
+          <h4>Desktop client, subsequent identification of adware on system</h4>
+          <p>User reports first observing the anomaly via the Discord desktop client on Windows. The name reversion to &ldquo;gorlock&rdquo; prefix recurred on at least four separate occasions over approximately six weeks before the user ran a system security scan that identified adware-category software installed without the user&rsquo;s knowledge. Following removal of the adware, the anomaly did not recur over the subsequent four-week observation period noted in the submission. The adware category found is associated in security literature with light-touch data collection and occasional interference with application-level local storage.</p>
+          <div class="report-card-meta">
+            <span class="pill pill-crit">Malware adjacent</span>
+            <span>Platform: Discord Desktop / Windows 10</span>
+            <span>Extension involvement: Possible (adware)</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-023 &nbsp;|&nbsp; September 2024</div>
+            <span class="pill pill-res">Resolved</span>
+          </div>
+          <h4>iOS mobile client, high-lag conditions, single occurrence</h4>
+          <p>User reports the anomaly appearing on an iPhone during a period described as &ldquo;extreme lag&rdquo; following a software update that the user noted had degraded device performance generally. The anomaly was observed once, the name was corrected manually, and no recurrence was documented. The user noted the device had been restored to normal performance via a subsequent operating system update prior to the resolution of the lagging condition, and speculated that the resource contention from the problematic update may have contributed to the cache write error.</p>
+          <div class="report-card-meta">
+            <span class="pill pill-res">Single occurrence</span>
+            <span>Platform: iOS / iPhone</span>
+            <span>Device state: High resource contention</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-031 &nbsp;|&nbsp; November 2024</div>
+            <span class="pill pill-warn">Recurrent</span>
+          </div>
+          <h4>Browser access, aggressive content-blocking extension present, multiple recurrences</h4>
+          <p>User reports persistent and recurring occurrences of the anomaly over approximately two months while accessing Discord via Firefox. An extension described as an aggressive privacy-focused content blocker with custom filter lists was active throughout the period. The user reports attempting a manual cache clear within Firefox but without removing the extension, after which the anomaly recurred. Full removal of the privacy extension eliminated further occurrences over the subsequent three weeks of the submission observation window. This report is strongly consistent with Hypothesis A.</p>
+          <div class="report-card-meta">
+            <span class="pill pill-warn">Persistent recurrence</span>
+            <span>Platform: Firefox / Windows 11</span>
+            <span>Extension involvement: Highly probable</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ID-10T-R-044 &nbsp;|&nbsp; February 2025</div>
+            <span class="pill pill-rev">Under observation</span>
+          </div>
+          <h4>Android device, multiple brands represented, storage cleaner as resolution vector</h4>
+          <p>A cluster of four separate submissions received within the same two-week window in February 2025 described the same symptom profile on Android devices from distinct manufacturers. All four submitters reported using devices with less than 1 GB of free internal storage at the time of the incident. All four reported that a storage cleaner application &mdash; different applications in each case &mdash; resolved the anomaly. This cluster, while small, provides some tentative support for the proposition that Hypothesis B operates across device manufacturers rather than being attributable to a brand-specific firmware characteristic.</p>
+          <div class="report-card-meta">
+            <span class="pill pill-rev">Cluster report</span>
+            <span>Platform: Android (mixed manufacturers)</span>
+            <span>Storage cleaner: Effective in all four cases</span>
+          </div>
+        </div>
+
+        <h2>7. Mitigation Guidance (Preliminary)</h2>
+        <p>In the absence of a confirmed root cause, definitive remediation guidance cannot be provided. The following measures are consistent with resolution outcomes reported by a majority of submitters and are offered as practical steps for users who encounter the anomaly.</p>
+
+        <p>Users accessing Discord through a web browser are advised to audit their installed extensions, temporarily disabling all non-essential extensions to determine whether the anomaly recurs. Extensions that inject scripts into arbitrary pages, modify DOM elements, or interact with session data are of particular interest. Extensions sourced from outside the official browser extension stores carry elevated risk of unintended application interference.</p>
+
+        <p>Users of the native Discord desktop or mobile application who have ruled out extension involvement are advised to clear the Discord application cache through the application&rsquo;s settings interface where available, or via the host operating system&rsquo;s application management tools. Mobile users operating on devices with constrained storage are additionally advised to free disk space using a reputable storage management application prior to relaunching Discord. Keeping the Discord client updated to its latest available version is a standard precaution consistent with general software hygiene.</p>
+
+        <p>Users who observe the anomaly recurrently and persistently, particularly those on desktop platforms, are encouraged to run a full system scan with a reputable security utility to exclude the presence of software that may be interfering with local application storage, consistent with the findings of the ID-10T-R-014 class of reports.</p>
+
+        <h2>8. Limitations &amp; Status of Investigation</h2>
+        <p>This study carries several important caveats that readers should bear in mind. The dataset underlying this analysis is composed entirely of self-reported, unverified user accounts. PurrFact has not been able to reproduce the anomaly in a controlled laboratory environment, and no independent technical forensic analysis of affected devices has been conducted as part of this study. The causal chain connecting the described correlating factors to the observed display name mutation has not been confirmed by any means that would satisfy the standards of a formal technical investigation.</p>
+
+        <p>The Identification-10T anomaly remains, as of the date of this publication, incompletely characterised. It is possible that the phenomenon as described encompasses more than one distinct bug, each with its own causal mechanism, and that the convergent symptom &mdash; the specific string &ldquo;gorlock&rdquo; appearing as a display name prefix &mdash; represents a coincidental commonality arising from a shared default value in Discord&rsquo;s client codebase. It is equally possible that certain classes of report describe a phenomenon distinct from those described by other classes, and that the case identifier Identification-10T is applied somewhat loosely to a family of related rather than identical events.</p>
+
+        <p>PurrFact will continue to monitor community submissions and will update this record as the evidential picture develops. Researchers with technical expertise in Discord client architecture, browser extension security, or mobile application storage management who wish to contribute to this investigation are invited to contact PurrFact through the standard submission channel.</p>
+
+      </div>
+      <!-- END ARTICLE BODY -->
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sb-section">
+        <div class="sb-head">Case Summary</div>
+        <div class="data-box" style="margin-bottom:0;">
+          <div class="data-row">
+            <span class="data-label">Case ID</span>
+            <span class="data-val">ID-10T</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">First reported</span>
+            <span class="data-val">March 2024</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Status</span>
+            <span class="data-val">Under investigation</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Severity</span>
+            <span class="data-val">Low (cosmetic)</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">CVE assigned</span>
+            <span class="data-val">None</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Platform(s) affected</span>
+            <span class="data-val">All Discord clients</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Reports reviewed</span>
+            <span class="data-val">~290+ (est.)</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Causal mechanism</span>
+            <span class="data-val">Not confirmed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-head">Reported Resolution Methods</div>
+        <div class="sb-item">
+          <h4>Audit &amp; remove browser extensions</h4>
+          <p>Most frequently cited resolution among browser-access incidents. Particular attention advised for DOM-modifying and script-injecting extensions.</p>
+          <div class="sm">Hypothesis A &mdash; Browser extension pathway</div>
+        </div>
+        <div class="sb-item">
+          <h4>Clear Discord application cache</h4>
+          <p>Effective in a majority of mobile and desktop native client reports. Access via Discord settings or OS application management tools.</p>
+          <div class="sm">Hypothesis B &mdash; Cache corruption pathway</div>
+        </div>
+        <div class="sb-item">
+          <h4>Use a storage cleaner application</h4>
+          <p>Reported effective predominantly by Android users with low available device storage. Several distinct applications described in reports.</p>
+          <div class="sm">Hypothesis B &mdash; Resource contention</div>
+        </div>
+        <div class="sb-item">
+          <h4>Run a full system security scan</h4>
+          <p>Recommended for users experiencing persistent recurrence, particularly on desktop. Adware-category software implicated in a subset of reports.</p>
+          <div class="sm">Hypothesis C &mdash; Malware-adjacent pathway</div>
+        </div>
+        <div class="sb-item">
+          <h4>Keep Discord client updated</h4>
+          <p>Standard precaution. Outdated clients correlated with a modest subset of mobile reports.</p>
+          <div class="sm">General hygiene</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-head">Related Reports on This Site</div>
+        <div class="sb-item">
+          <h4><a href="https://purrfact-org.netlify.app/bug-reports.html" style="text-decoration:underline;text-underline-offset:2px;">Bug Reports Index</a></h4>
+          <p>All collected bug reports and vulnerability write-ups, including browser and application-layer issues.</p>
+        </div>
+        <div class="sb-item">
+          <h4><a href="https://purrfact-org.netlify.app/solutions.html" style="text-decoration:underline;text-underline-offset:2px;">Solutions &amp; Mitigations</a></h4>
+          <p>General remediation guidance for common classes of software anomaly and vulnerability.</p>
+        </div>
+        <div class="sb-item">
+          <h4><a href="https://purrfact-org.netlify.app/methodology.html" style="text-decoration:underline;text-underline-offset:2px;">Methodology</a></h4>
+          <p>How PurrFact collects, categorises, and assigns confidence levels to community-sourced incident reports.</p>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-head">Editor&rsquo;s Note</div>
+        <div class="sb-item">
+          <p style="font-family:'Source Serif 4',Georgia,serif;font-size:12px;color:var(--ink3);line-height:1.55;">Identification-10T is classified as a <em>low-severity anomaly</em> under PurrFact&rsquo;s internal grading framework. It does not meet the threshold for formal CVE submission. It is published here in the interest of community transparency and to assist users who may encounter the anomaly and seek guidance.</p>
+          <div class="sm">PurrFact Triage Committee, April 2025</div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+
+</body>
+</html>

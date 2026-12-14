@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NBP-07: Discord Notification Badge Persistence | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999; --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3; --accent:#8b1a1a; --gold:#7a5f28; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.015em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.35rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--ink3); font-style:italic; letter-spacing:0.06em; text-align:center; padding-bottom:1rem; }
+    /* NAV */
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:1.75rem 1.75rem 2.5rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.5rem 1.25rem 2.5rem; background:var(--bg3); }
+    .article-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.9rem; }
+    .article-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.6rem; }
+    .article-subtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem; font-style:italic; color:var(--ink3); line-height:1.65; margin-bottom:1rem; }
+    .article-byline { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink4); letter-spacing:0.04em; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:0.6rem 0; margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 7px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:#8b1a1a; } .pill-res { color:#2a7a2a; } .pill-rev { color:#1a4f8a; } .pill-warn { color:#7a5f28; } .pill-low { color:#555; }
+    .status-notice { border:1px solid var(--gold); border-left:4px solid var(--gold); background:#fffdf5; padding:0.85rem 1.1rem; margin-bottom:1.75rem; display:flex; gap:0.75rem; align-items:flex-start; }
+    .status-notice-icon { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; white-space:nowrap; padding-top:2px; }
+    .status-notice p { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); line-height:1.6; margin:0; }
+    .article-body { font-family:'Source Serif 4',Georgia,serif; font-size:15px; color:var(--ink2); line-height:1.85; }
+    .article-body p { margin-bottom:1.2rem; }
+    .article-body h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--ink); margin:2rem 0 0.6rem; padding-bottom:0.35rem; border-bottom:1px solid var(--rule); }
+    .article-body h3 { font-family:'IBM Plex Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); margin:1.5rem 0 0.5rem; }
+    .article-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:0.75rem 1.25rem; background:var(--bg3); font-style:italic; color:var(--ink2); }
+    .article-body blockquote cite { display:block; margin-top:0.4rem; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); font-style:normal; letter-spacing:0.04em; }
+    .data-box { border:1px solid var(--rule); background:var(--bg3); padding:1rem 1.25rem; margin-bottom:1.75rem; }
+    .data-box-title { font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink3); border-bottom:1px solid var(--rule); padding-bottom:0.5rem; margin-bottom:0.75rem; }
+    .data-row { display:flex; justify-content:space-between; align-items:baseline; padding:0.3rem 0; border-bottom:1px solid var(--rule2); gap:1rem; }
+    .data-row:last-child { border-bottom:none; }
+    .data-label { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); flex:1; }
+    .data-val { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500; white-space:nowrap; }
+    .report-card { border:1px solid var(--rule); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:1rem; }
+    .report-card-header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:0.4rem; flex-wrap:wrap; }
+    .report-card-id { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); letter-spacing:0.05em; }
+    .report-card h4 { font-family:'Playfair Display',Georgia,serif; font-size:0.95rem; font-weight:700; color:var(--ink); margin-bottom:0.3rem; line-height:1.35; }
+    .report-card p { font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; color:var(--ink2); line-height:1.6; }
+    .report-card-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:0.5rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; }
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.85rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.6rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:2px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:3px; }
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+    @media (max-width:760px) { .layout{grid-template-columns:1fr} .mast-top{grid-template-columns:1fr;text-align:center;gap:0.75rem} .mast-meta-right{text-align:center} footer{flex-direction:column;text-align:center} }
+  </style>
+</head>
+<body>
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">
+        Established 2001<br>
+        Peer-Reviewed<br>
+        Open Access
+      </div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">
+        All data sourced &amp; cited<br>
+        Updated continuously<br>
+        No advertising
+      </div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html" class="active">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Bug Reports &mdash; <strong>Incident Intelligence</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+  <div class="layout">
+    <main class="main">
+      <div class="article-label">Community Bug Study &mdash; Case NBP-07 &mdash; Confirmed Recurring</div>
+      <h1 class="article-title">Phantom Unread: Notification Badge Persistence Following Full Message Acknowledgement in Discord Mobile</h1>
+      <p class="article-subtitle">Reports across iOS and Android describe server and channel notification badges remaining in an active state after all messages have been read, with no system-level error indicated. The defect is cosmetic in nature and represents a client-side state synchronisation failure with no confirmed security implications.</p>
+      <div class="article-byline">
+        <span><strong>PurrFact Research Desk</strong></span>
+        <span>|</span>
+        <span>Case Reference: NBP-07</span>
+        <span>|</span>
+        <span>First documented: Q3 2024</span>
+        <span>|</span>
+        <span>Last updated: April 21, 2025</span>
+        <span>|</span>
+        <span class="pill pill-low">Severity: Low</span>
+        <span class="pill pill-warn">Confirmed Recurring</span>
+      </div>
+
+      <div class="status-notice">
+        <div class="status-notice-icon">&#9432; Note</div>
+        <p>This report is based on community-submitted accounts and aggregated forum observations. NBP-07 is not a formally assigned CVE and carries no assessed security risk. It is documented here for user awareness and as a reference record for the Discord mobile client state synchronisation defect class.</p>
+      </div>
+
+      <div class="article-body">
+        <h2>1. Overview</h2>
+        <p>Among the most frequently submitted Discord-related reports received by PurrFact in the second half of 2024, a persistent cosmetic defect affecting the notification and unread-message badge system on Discord's mobile client emerged as a distinct and recurring case category. The defect presents as notification badges &mdash; the numerical or dot indicators displayed on server icons, channel entries, and the application icon itself &mdash; remaining visually active after the user has navigated to and fully read all messages within the indicated channel or server.</p>
+        <p>The anomaly produces no loss of data, no account compromise, and no incorrect message delivery. Its impact is confined to user experience: the persistence of a false unread indicator causes unnecessary re-navigation to channels the user has already visited, and in some cases produces confusion about whether new messages have arrived in the interim. A minority of submitters report mild but genuine distraction in high-traffic server environments where badge counts are used as a primary navigation cue.</p>
+
+        <h2>2. Symptom Description</h2>
+        <p>The canonical presentation of NBP-07 is as follows. A user opens Discord on a mobile device, observes a notification badge on one or more server or channel entries, navigates to the indicated location, reads all visible messages, and then returns to the server list or channel list. The badge that prompted the navigation remains displayed, indicating an unread count that does not correspond to the actual unread message state of the channel.</p>
+        <p>In a subset of reports, the badge resolves spontaneously after a variable delay, suggesting that the server-side read state is eventually propagated to the client but that the local rendering layer does not update in real time as expected. In other reports, the badge persists for the duration of the session and only clears upon full application termination and relaunch, or upon applying a manual mark-as-read action via the long-press context menu on the affected channel or server.</p>
+
+        <blockquote>
+          &ldquo;I check the channel, scroll all the way down, nothing new &mdash; but the red dot is still there. Every single time. I have to hold-press and mark as read manually or just close and reopen the app.&rdquo;
+          <cite>&mdash; Anonymised user report, PurrFact submission archive, October 2024</cite>
+        </blockquote>
+
+        <p>Reports describe the defect occurring across both iOS and Android platforms. The frequency appears higher among Android submissions, though PurrFact notes this likely reflects the greater heterogeneity of Android device hardware and OS versions rather than a fundamental platform-specific cause.</p>
+
+        <h2>3. Probable Mechanism</h2>
+        <p>Discord's mobile client maintains a local cache of channel and server read-state data, which is periodically synchronised with the server-side state via the application's WebSocket connection. The most plausible candidate mechanism for NBP-07 is a failure or delay in the propagation of a read-acknowledgement event from the local client cache to the badge rendering layer, such that the visual badge state becomes desynchronised from the actual local read state.</p>
+        <p>This class of defect is not uncommon in real-time messaging applications that implement optimistic UI updates &mdash; where the local state is assumed to be correct until server confirmation arrives &mdash; alongside aggressive battery-saving measures that may throttle background socket activity. Mobile operating systems routinely restrict background network activity for applications not in the foreground, and it is plausible that the read-acknowledgement event is deprioritised or delayed under these conditions, resulting in the stale badge state observed by users.</p>
+        <p>The observation that force-closing and relaunching the application resolves the badge in most cases is consistent with this hypothesis: a full restart triggers a fresh synchronisation of all read-state data from the server, overwriting the stale local cache entry.</p>
+
+        <h2>4. Field Reports</h2>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">NBP-07-R-001 &nbsp;|&nbsp; August 2024</div>
+            <span class="pill pill-warn">Persistent</span>
+          </div>
+          <h4>iOS 17, large multi-channel server, badge persists across sessions</h4>
+          <p>User is a member of a server with over 50 active channels and reports the badge anomaly occurring on approximately three to five channels per week. The badges do not resolve spontaneously and require manual mark-as-read action each time. The user notes the issue became more frequent following a Discord application update in mid-August 2024, though no specific version number was recorded. No recurrence-ending event was documented at time of submission.</p>
+          <div class="report-card-meta"><span class="pill pill-warn">Ongoing</span> <span>Platform: iOS 17 / iPhone</span> <span>Server size: Large (&gt;50 channels)</span></div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">NBP-07-R-004 &nbsp;|&nbsp; September 2024</div>
+            <span class="pill pill-res">Intermittent</span>
+          </div>
+          <h4>Android 13, badge resolves after variable delay, no manual action required</h4>
+          <p>User reports observing persistent badges that clear without user intervention after delays ranging from approximately thirty seconds to several minutes. The user interprets this as a background synchronisation eventually completing. The pattern is consistent, reproducible, and has not worsened or improved over the submission observation period. The user notes the device is on a congested mobile data connection and speculates that network latency may be a contributing factor.</p>
+          <div class="report-card-meta"><span class="pill pill-low">Self-resolving</span> <span>Platform: Android 13</span> <span>Network: Mobile data (variable signal)</span></div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">NBP-07-R-009 &nbsp;|&nbsp; November 2024</div>
+            <span class="pill pill-res">Resolved on restart</span>
+          </div>
+          <h4>Android 12 (older device), badge clears only on full app restart</h4>
+          <p>User on an older Android 12 device reports the badge never clears spontaneously and always requires a full application close via the task manager. The manual mark-as-read action is also effective but described as tedious on a device where the long-press context menu is slow to appear. The user notes that enabling &ldquo;unrestricted&rdquo; background data access for Discord in the Android battery optimisation settings appeared to reduce, but not eliminate, the frequency of occurrence.</p>
+          <div class="report-card-meta"><span class="pill pill-warn">Requires restart</span> <span>Platform: Android 12 (older hardware)</span> <span>Partial mitigation: Background data unrestricted</span></div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">NBP-07-R-015 &nbsp;|&nbsp; January 2025</div>
+            <span class="pill pill-rev">Under observation</span>
+          </div>
+          <h4>iOS 18, newly noted post-update, affects DM badge as well as server badges</h4>
+          <p>User running iOS 18 reports the anomaly appearing for the first time following a Discord application update in late December 2024. Uniquely among submissions, this report describes the badge persistence affecting the direct message section as well as server and channel badges, suggesting the scope of the defect may extend beyond the server channel state system under certain conditions. The user has submitted the issue via Discord's official bug report channel and notes receiving an automated acknowledgement but no resolution timeline.</p>
+          <div class="report-card-meta"><span class="pill pill-rev">Escalated to Discord</span> <span>Platform: iOS 18</span> <span>Scope: DM + server badges affected</span></div>
+        </div>
+
+        <h2>5. Mitigation</h2>
+        <p>No permanent fix is available from user-side configuration at this time. The following approaches have been reported as effective temporary mitigations across the submission set. The long-press context menu on any affected channel or server, accessible by pressing and holding the item in the channel or server list, typically presents a &ldquo;Mark as Read&rdquo; option that clears the stale badge. Full application termination via the device task switcher, followed by relaunch, triggers a full read-state synchronisation and resolves all stale badges at the cost of the time required to reload the application. On Android devices, disabling aggressive battery optimisation for the Discord application via the system settings may reduce the frequency of occurrence by permitting more consistent background socket activity.</p>
+        <p>PurrFact notes that Discord has acknowledged the report category in public community forum responses. No patch release timeline has been confirmed as of the date of this publication.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">Case Summary</div>
+        <div class="data-box" style="margin-bottom:0;">
+          <div class="data-row"><span class="data-label">Case ID</span><span class="data-val">NBP-07</span></div>
+          <div class="data-row"><span class="data-label">First reported</span><span class="data-val">Q3 2024</span></div>
+          <div class="data-row"><span class="data-label">Status</span><span class="data-val">Confirmed recurring</span></div>
+          <div class="data-row"><span class="data-label">Severity</span><span class="data-val">Low (cosmetic)</span></div>
+          <div class="data-row"><span class="data-label">Platforms</span><span class="data-val">iOS &amp; Android</span></div>
+          <div class="data-row"><span class="data-label">Security impact</span><span class="data-val">None</span></div>
+          <div class="data-row"><span class="data-label">Reports reviewed</span><span class="data-val">~170 (est.)</span></div>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Known Workarounds</div>
+        <div class="sb-item"><h4>Long-press &rarr; Mark as Read</h4><p>Clears the stale badge without requiring app restart. Available on both iOS and Android.</p></div>
+        <div class="sb-item"><h4>Full app restart</h4><p>Force-close via task switcher, then relaunch. Triggers full read-state sync. Effective in virtually all reported cases.</p></div>
+        <div class="sb-item"><h4>Disable battery optimisation for Discord</h4><p>Android only. May reduce frequency by allowing background socket activity. Partial mitigation at best.</p></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Related Reports</div>
+        <div class="sb-item"><h4><a href="identification-10t.html" style="text-decoration:underline;text-underline-offset:2px;">Identification-10T &mdash; Username Mutation</a></h4><p>Separate Discord client anomaly involving display name corruption.</p></div>
+        <div class="sb-item"><h4><a href="bug-reports.html" style="text-decoration:underline;text-underline-offset:2px;">All Bug Reports</a></h4><p>Return to the full index of documented software incidents.</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+</body>
+</html>

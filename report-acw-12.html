@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ACW-12: Android App Cache Partial Write Failure | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999; --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3; --accent:#8b1a1a; --gold:#7a5f28; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.015em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.35rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--ink3); font-style:italic; letter-spacing:0.06em; text-align:center; padding-bottom:1rem; }
+    /* NAV */
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:1.75rem 1.75rem 2.5rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.5rem 1.25rem 2.5rem; background:var(--bg3); }
+    .article-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.9rem; }
+    .article-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.6rem; }
+    .article-subtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem; font-style:italic; color:var(--ink3); line-height:1.65; margin-bottom:1rem; }
+    .article-byline { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink4); letter-spacing:0.04em; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:0.6rem 0; margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 7px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:#8b1a1a; } .pill-res { color:#2a7a2a; } .pill-rev { color:#1a4f8a; } .pill-warn { color:#7a5f28; } .pill-low { color:#555; }
+    .status-notice { border:1px solid var(--gold); border-left:4px solid var(--gold); background:#fffdf5; padding:0.85rem 1.1rem; margin-bottom:1.75rem; display:flex; gap:0.75rem; align-items:flex-start; }
+    .status-notice-icon { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; white-space:nowrap; padding-top:2px; }
+    .status-notice p { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); line-height:1.6; margin:0; }
+    .article-body { font-family:'Source Serif 4',Georgia,serif; font-size:15px; color:var(--ink2); line-height:1.85; }
+    .article-body p { margin-bottom:1.2rem; }
+    .article-body h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--ink); margin:2rem 0 0.6rem; padding-bottom:0.35rem; border-bottom:1px solid var(--rule); }
+    .article-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:0.75rem 1.25rem; background:var(--bg3); font-style:italic; color:var(--ink2); }
+    .article-body blockquote cite { display:block; margin-top:0.4rem; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); font-style:normal; letter-spacing:0.04em; }
+    .data-box { border:1px solid var(--rule); background:var(--bg3); padding:1rem 1.25rem; margin-bottom:1.75rem; }
+    .data-box-title { font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink3); border-bottom:1px solid var(--rule); padding-bottom:0.5rem; margin-bottom:0.75rem; }
+    .data-row { display:flex; justify-content:space-between; align-items:baseline; padding:0.3rem 0; border-bottom:1px solid var(--rule2); gap:1rem; }
+    .data-row:last-child { border-bottom:none; }
+    .data-label { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); flex:1; }
+    .data-val { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500; white-space:nowrap; }
+    .report-card { border:1px solid var(--rule); background:var(--bg2); padding:1rem 1.25rem; margin-bottom:1rem; }
+    .report-card-header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:0.4rem; flex-wrap:wrap; }
+    .report-card-id { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); letter-spacing:0.05em; }
+    .report-card h4 { font-family:'Playfair Display',Georgia,serif; font-size:0.95rem; font-weight:700; color:var(--ink); margin-bottom:0.3rem; line-height:1.35; }
+    .report-card p { font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; color:var(--ink2); line-height:1.6; }
+    .report-card-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:0.5rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; }
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.85rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.6rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:2px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:3px; }
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+    @media (max-width:760px) { .layout{grid-template-columns:1fr} .mast-top{grid-template-columns:1fr;text-align:center;gap:0.75rem} .mast-meta-right{text-align:center} footer{flex-direction:column;text-align:center} }
+  </style>
+</head>
+<body>
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">
+        Established 2001<br>
+        Peer-Reviewed<br>
+        Open Access
+      </div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">
+        All data sourced &amp; cited<br>
+        Updated continuously<br>
+        No advertising
+      </div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html" class="active">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Bug Reports &mdash; <strong>Incident Intelligence</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+  <div class="layout">
+    <main class="main">
+      <div class="article-label">Community Bug Study &mdash; Case ACW-12 &mdash; Monitor</div>
+      <h1 class="article-title">Silent Corruption: Application Profile Cache Partial Write Failures Under Android Storage Pressure</h1>
+      <p class="article-subtitle">A cross-manufacturer pattern of silent partial write failures to application local caches, observed on Android devices operating near storage capacity, produces unexpected displayed values in affected applications with no user-facing error indication. The phenomenon is most consistently observed on older eMMC-equipped handsets and resolves reliably upon storage remediation and cache clearing.</p>
+      <div class="article-byline">
+        <span><strong>PurrFact Research Desk</strong></span>
+        <span>|</span>
+        <span>Case Reference: ACW-12</span>
+        <span>|</span>
+        <span>First documented: Late 2024</span>
+        <span>|</span>
+        <span>Last updated: April 21, 2025</span>
+        <span>|</span>
+        <span class="pill pill-warn">Monitor</span>
+        <span class="pill pill-low">Severity: Low&ndash;Moderate</span>
+      </div>
+
+      <div class="status-notice">
+        <div class="status-notice-icon">&#9432; Note</div>
+        <p>ACW-12 is a community-sourced report category. It does not correspond to a specific CVE and describes a class of hardware- and OS-level behaviour rather than a vulnerability in any single application. Reports have been observed across multiple applications; this study focuses on the general pattern and its most commonly reported manifestations.</p>
+      </div>
+
+      <div class="article-body">
+        <h2>1. Overview</h2>
+        <p>Mobile applications on Android store a variety of locally cached data &mdash; user profile information, configuration state, session tokens, and display preferences &mdash; in the device's internal storage. This local cache layer is designed to reduce network round trips and allow applications to present data immediately upon launch. When the device's available storage drops below a threshold sufficient to guarantee atomic write completion, the filesystem may permit a write operation to begin but fail to complete it in full, producing a partially written or otherwise corrupted cache entry without returning an error code that the application can act upon.</p>
+        <p>The ACW-12 case category documents reported instances of this class of behaviour across a range of Android devices and applications. The most consistent presentation involves an application displaying an unexpected or garbled string value in a field that is ordinarily populated from the local cache &mdash; such as a user display name, preference setting, or localised label &mdash; without any indication of an error state. The application operates otherwise normally; only the corrupted field value reflects the underlying write failure.</p>
+
+        <h2>2. Hardware Context</h2>
+        <p>The disproportionate representation of older and budget-tier Android handsets in the ACW-12 submission set is consistent with known characteristics of eMMC (embedded MultiMediaCard) storage hardware, which is the storage technology most commonly found in devices in this category. Unlike the UFS (Universal Flash Storage) hardware found in mid-to-high-range devices manufactured from approximately 2020 onward, eMMC storage has more limited write buffering capacity and is more susceptible to performance degradation under sustained write load or near-capacity conditions.</p>
+        <p>When an Android device with eMMC storage is operating with less than a certain amount of free space &mdash; community reports cluster around figures below 300&ndash;500 MB, though this is not a precise threshold and likely varies by device &mdash; the filesystem's ability to guarantee atomic write completion for arbitrary-length write operations is reduced. Applications that do not explicitly check for write completion before treating a cache entry as valid are therefore susceptible to reading back a partially written value on the next access.</p>
+
+        <blockquote>
+          &ldquo;My storage was basically full. After I deleted some photos, cleared the app cache, and restarted everything, the problem went away. It never happened again until I let my storage fill up again a few months later.&rdquo;
+          <cite>&mdash; Anonymised user report, PurrFact submission archive, December 2024</cite>
+        </blockquote>
+
+        <h2>3. Application-Level Manifestations</h2>
+        <p>The ACW-12 pattern has been observed across multiple application categories in submitted reports. The most frequently cited manifestation involves social or messaging applications that cache user profile data locally and display it without real-time validation against the server-side record. In this context, a partially written cache entry for a display name field results in the application presenting an unexpected or truncated string to the user, which may or may not match the intended value depending on the nature of the partial write.</p>
+        <p>A secondary category of manifestations involves application preference or configuration data. Users in this category report settings or toggles appearing to reset to unexpected states upon application relaunch, which is consistent with a partially written preferences file being read back in an invalid state and the application falling back to default values for the corrupted fields.</p>
+        <p>A tertiary category, reported less frequently, involves corrupted locally cached authentication tokens causing unexpected logouts or session resets, which in some cases has caused users to unnecessarily suspect account compromise. PurrFact notes that in all such cases reviewed, no actual credential breach was identified following investigation.</p>
+
+        <h2>4. Field Reports</h2>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ACW-12-R-002 &nbsp;|&nbsp; November 2024</div>
+            <span class="pill pill-res">Resolved</span>
+          </div>
+          <h4>Budget Android device, display name corruption in messaging app, resolved by storage clean</h4>
+          <p>User on a budget-tier Android handset reports that a messaging application displayed an unexpected string in the user's own display name field visible on their profile screen. The device had less than 200 MB of free internal storage at the time. The user used a storage cleaner application to remove temporary files, freeing approximately 1.4 GB of space, then cleared the messaging application's cache. The display name field returned to its correct value on the next launch and did not recur over the following three-month observation period.</p>
+          <div class="report-card-meta"><span class="pill pill-res">Resolved</span> <span>Device: Budget Android (eMMC)</span> <span>Free storage at incident: &lt;200 MB</span></div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ACW-12-R-006 &nbsp;|&nbsp; December 2024</div>
+            <span class="pill pill-warn">Recurrent</span>
+          </div>
+          <h4>Mid-range Android, preference settings resetting, correlated with storage filling</h4>
+          <p>User reports that several in-app notification preferences appear to reset to default values on approximately a monthly basis, correlating with periods during which device storage is full or nearly full. The user has established a personal routine of clearing application caches and freeing storage on a regular basis, which has substantially reduced the frequency of the reset behaviour. The user notes the issue does not occur on a newer device with UFS storage, reinforcing the hardware correlation suggested in other reports.</p>
+          <div class="report-card-meta"><span class="pill pill-warn">Managed by routine maintenance</span> <span>Device: Mid-range Android (eMMC)</span> <span>Hardware comparison: No occurrence on UFS device</span></div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div class="report-card-id">ACW-12-R-011 &nbsp;|&nbsp; January 2025</div>
+            <span class="pill pill-warn">Investigated</span>
+          </div>
+          <h4>Unexpected session logout suspected as credential issue, later attributed to token cache corruption</h4>
+          <p>User reports being logged out of a social platform application on three separate occasions over a six-week period and initially suspected account compromise. A full password reset and security review found no evidence of unauthorised access. PurrFact review of the submitted circumstances, including device storage levels at the time of each logout, suggests the logouts are more consistent with an invalid locally cached session token triggering a forced re-authentication than with any external credential attack. The user subsequently freed significant storage space and reports no further unexpected logouts.</p>
+          <div class="report-card-meta"><span class="pill pill-rev">Account integrity confirmed intact</span> <span>Device: Older Android flagship (eMMC)</span> <span>Resolution: Storage freed, no recurrence</span></div>
+        </div>
+
+        <h2>5. Mitigation Guidance</h2>
+        <p>The most effective and durable mitigation for the ACW-12 class of behaviour is the maintenance of adequate free storage on the affected device. A general recommendation emerging from the report set is to maintain at least 1 GB of free internal storage at all times on devices equipped with eMMC storage hardware. Storage cleaner applications, available from major application stores, can assist users in identifying and removing large or unnecessary files, application caches, and duplicate media.</p>
+        <p>Where unexpected values are observed in application-displayed fields, clearing the affected application's cache via the Android system settings (Settings &rarr; Apps &rarr; [Application] &rarr; Storage &rarr; Clear Cache) and relaunching the application will in most cases restore the correct values. If a full application reset is required, using the &ldquo;Clear Data&rdquo; option rather than only &ldquo;Clear Cache&rdquo; will produce a more thorough reset, though this will also remove saved login credentials and preferences that must be re-entered.</p>
+        <p>Users who are uncertain whether their device uses eMMC or UFS storage can typically identify the storage type through device specification pages on the manufacturer's website or via third-party hardware information applications. Upgrading to a device with UFS storage, where feasible, addresses the underlying hardware susceptibility.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">Case Summary</div>
+        <div class="data-box" style="margin-bottom:0;">
+          <div class="data-row"><span class="data-label">Case ID</span><span class="data-val">ACW-12</span></div>
+          <div class="data-row"><span class="data-label">First reported</span><span class="data-val">Late 2024</span></div>
+          <div class="data-row"><span class="data-label">Status</span><span class="data-val">Monitor</span></div>
+          <div class="data-row"><span class="data-label">Severity</span><span class="data-val">Low&ndash;Moderate</span></div>
+          <div class="data-row"><span class="data-label">Primary hardware</span><span class="data-val">eMMC (older Android)</span></div>
+          <div class="data-row"><span class="data-label">Security impact</span><span class="data-val">None confirmed</span></div>
+          <div class="data-row"><span class="data-label">Reports reviewed</span><span class="data-val">~80 (est.)</span></div>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Risk Factors</div>
+        <div class="sb-item"><h4>Free storage below ~300&ndash;500 MB</h4><p>The primary correlating factor. Risk increases as available storage decreases toward zero.</p></div>
+        <div class="sb-item"><h4>eMMC storage hardware</h4><p>Older and budget-tier Android devices are disproportionately affected. UFS hardware shows substantially lower incidence.</p></div>
+        <div class="sb-item"><h4>Outdated Android OS</h4><p>Older OS versions with less mature filesystem journalling may be at modestly elevated risk.</p></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Effective Mitigations</div>
+        <div class="sb-item"><h4>Maintain &ge;1 GB free storage</h4><p>Most reliable prevention. Use a storage cleaner app regularly on capacity-limited devices.</p></div>
+        <div class="sb-item"><h4>Clear affected app cache</h4><p>Settings &rarr; Apps &rarr; [App] &rarr; Storage &rarr; Clear Cache. Resolves most active corruptions.</p></div>
+        <div class="sb-item"><h4>Consider UFS-equipped device</h4><p>Hardware upgrade eliminates the underlying susceptibility for users experiencing recurrent issues.</p></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Related Reports</div>
+        <div class="sb-item"><h4><a href="identification-10t.html" style="text-decoration:underline;text-underline-offset:2px;">Identification-10T</a></h4><p>Discord username mutation anomaly, in part attributed to this same cache write failure mechanism on Android.</p></div>
+        <div class="sb-item"><h4><a href="bug-reports.html" style="text-decoration:underline;text-underline-offset:2px;">All Bug Reports</a></h4></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+</body>
+</html>

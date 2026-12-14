@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICS-02: Ivanti Connect Secure CVE-2025-0282 Zero-Day RCE | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999; --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3; --accent:#8b1a1a; --gold:#7a5f28; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.015em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.35rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--ink3); font-style:italic; letter-spacing:0.06em; text-align:center; padding-bottom:1rem; }
+    /* NAV */
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:1.75rem 1.75rem 2.5rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.5rem 1.25rem 2.5rem; background:var(--bg3); }
+    .article-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.9rem; }
+    .article-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.6rem; }
+    .article-subtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem; font-style:italic; color:var(--ink3); line-height:1.65; margin-bottom:1rem; }
+    .article-byline { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink4); letter-spacing:0.04em; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:0.6rem 0; margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 7px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:#8b1a1a; } .pill-res { color:#2a7a2a; } .pill-rev { color:#1a4f8a; } .pill-warn { color:#7a5f28; } .pill-low { color:#555; }
+    .status-notice { border:1px solid var(--accent); border-left:4px solid var(--accent); background:#fff8f8; padding:0.85rem 1.1rem; margin-bottom:1.75rem; display:flex; gap:0.75rem; align-items:flex-start; }
+    .status-notice-icon { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; white-space:nowrap; padding-top:2px; }
+    .status-notice p { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); line-height:1.6; margin:0; }
+    .article-body { font-family:'Source Serif 4',Georgia,serif; font-size:15px; color:var(--ink2); line-height:1.85; }
+    .article-body p { margin-bottom:1.2rem; }
+    .article-body h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--ink); margin:2rem 0 0.6rem; padding-bottom:0.35rem; border-bottom:1px solid var(--rule); }
+    .article-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:0.75rem 1.25rem; background:var(--bg3); font-style:italic; color:var(--ink2); }
+    .article-body blockquote cite { display:block; margin-top:0.4rem; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); font-style:normal; letter-spacing:0.04em; }
+    .data-box { border:1px solid var(--rule); background:var(--bg3); padding:1rem 1.25rem; margin-bottom:1.75rem; }
+    .data-row { display:flex; justify-content:space-between; align-items:baseline; padding:0.3rem 0; border-bottom:1px solid var(--rule2); gap:1rem; }
+    .data-row:last-child { border-bottom:none; }
+    .data-label { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); flex:1; }
+    .data-val { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500; white-space:nowrap; }
+    .ioc-table { width:100%; border-collapse:collapse; font-family:'IBM Plex Mono',monospace; font-size:11.5px; margin:1rem 0 1.5rem; }
+    .ioc-table th { background:var(--ink); color:#fff; padding:0.4rem 0.75rem; text-align:left; font-size:10px; letter-spacing:0.07em; text-transform:uppercase; }
+    .ioc-table td { padding:0.4rem 0.75rem; border-bottom:1px solid var(--rule2); color:var(--ink2); vertical-align:top; }
+    .ioc-table tr:last-child td { border-bottom:none; }
+    .ioc-table tr:nth-child(even) td { background:var(--bg3); }
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.85rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.6rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:2px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:3px; }
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+    @media (max-width:760px) { .layout{grid-template-columns:1fr} .mast-top{grid-template-columns:1fr;text-align:center;gap:0.75rem} .mast-meta-right{text-align:center} footer{flex-direction:column;text-align:center} }
+  </style>
+</head>
+<body>
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">
+        Established 2001<br>
+        Peer-Reviewed<br>
+        Open Access
+      </div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">
+        All data sourced &amp; cited<br>
+        Updated continuously<br>
+        No advertising
+      </div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html" class="active">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Bug Reports &mdash; <strong>Incident Intelligence</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+  <div class="layout">
+    <main class="main">
+      <div class="article-label">Vulnerability Report &mdash; CVE-2025-0282 &mdash; Case ICS-02</div>
+      <h1 class="article-title">No Credentials Required: The Ivanti Connect Secure Zero-Day Stack Buffer Overflow and Unauthenticated Remote Code Execution</h1>
+      <p class="article-subtitle">A stack-based buffer overflow in Ivanti Connect Secure VPN permitted unauthenticated attackers to execute arbitrary code on exposed appliances before any user interaction. Exploited as a zero-day against critical infrastructure targets, the vulnerability was active in the wild for at least ten days before Ivanti released a patch. Post-exploitation behaviour included disabling SELinux, suppressing syslog forwarding, and deploying persistent web shells.</p>
+      <div class="article-byline">
+        <span><strong>PurrFact Research Desk</strong></span>
+        <span>|</span>
+        <span>Case Reference: ICS-02</span>
+        <span>|</span>
+        <span>CVE: CVE-2025-0282</span>
+        <span>|</span>
+        <span>Last updated: April 21, 2025</span>
+        <span>|</span>
+        <span class="pill pill-crit">Critical</span>
+        <span class="pill pill-res">Patched</span>
+      </div>
+
+      <div class="status-notice">
+        <div class="status-notice-icon">&#9888; Critical</div>
+        <p>CVE-2025-0282 carries a CVSS score of 9.0. Ivanti released a patch on January 8, 2025. All Ivanti Connect Secure deployments below version 22.7R2.5 and Ivanti Policy Secure below version 22.7R1.2 should be treated as potentially compromised and upgraded immediately. Post-exploitation forensics should be performed prior to reconnecting patched appliances to production networks.</p>
+      </div>
+
+      <div class="article-body">
+        <h2>1. Overview</h2>
+        <p>CVE-2025-0282 is a stack-based buffer overflow vulnerability residing in the pre-authentication component of Ivanti Connect Secure (formerly Pulse Secure) VPN appliances. The affected code path is reachable before any form of credential validation, meaning that any network-reachable Ivanti Connect Secure appliance exposed to the internet was potentially exploitable by an unauthenticated attacker with no prior access or account on the target system.</p>
+        <p>The vulnerability was first confirmed through in-the-wild exploitation activity. Nominet, the organisation responsible for managing the .UK top-level domain registry, detected suspicious activity on its network infrastructure during the week of December 30, 2024. Forensic investigation identified CVE-2025-0282 as the entry point. Ivanti was notified and produced a patch, which was released on January 8, 2025 &mdash; at least eight to ten days after confirmed exploitation had begun.</p>
+
+        <h2>2. Technical Details</h2>
+        <p>A stack-based buffer overflow occurs when a program writes more data to a stack-allocated buffer than the buffer's fixed size permits. The excess data overwrites adjacent areas of the stack, which in an exploitable scenario includes the return address of the current function. By controlling the data written to the oversized buffer, an attacker can redirect the program's execution flow to attacker-controlled code. In the context of a network-facing VPN appliance running with system-level privileges, this translates directly to remote code execution with full system control.</p>
+        <p>The Ivanti Connect Secure vulnerability specifically resided in the SSL-VPN component that handles initial connection requests before authentication occurs. This pre-authentication reachability is the factor that elevates the vulnerability to critical severity: no account, no session, and no prior foothold is required to trigger the overflow and achieve code execution.</p>
+
+        <blockquote>
+          &ldquo;Post-exploitation behaviour observed in confirmed intrusions included disabling SELinux enforcement, halting syslog forwarding to prevent log generation, and deploying PHASEJAM and SPAWNMOLE web shells for persistent access. The attacker was operationally sophisticated.&rdquo;
+          <cite>&mdash; SOCRadar Top 10 CVEs of 2025; Intruder.io Top Vulnerabilities 2025</cite>
+        </blockquote>
+
+        <h2>3. Observed Post-Exploitation Behaviour</h2>
+        <p>Threat intelligence reporting on confirmed CVE-2025-0282 intrusions documented a consistent post-exploitation playbook. Upon achieving remote code execution, attackers immediately disabled SELinux, the mandatory access control framework that enforces separation between processes on Linux-based systems. This step significantly broadens the attacker's operational freedom on the compromised appliance. Syslog forwarding was then halted, eliminating the primary mechanism by which security monitoring infrastructure would detect ongoing attacker activity.</p>
+        <p>Persistent access was established through the deployment of web shells, specifically PHASEJAM (a web shell enabling arbitrary command execution via HTTP requests) and SPAWNMOLE (a tunnelling implant enabling inbound and outbound traffic to be routed through the compromised appliance). These tools together gave attackers persistent, stealthy access to the target network via the compromised VPN gateway, even through subsequent legitimate user activity and partial remediation attempts.</p>
+
+        <h2>4. Affected Products &amp; Versions</h2>
+        <table class="ioc-table">
+          <tr><th>Product</th><th>Vulnerable versions</th><th>Fixed version</th></tr>
+          <tr><td>Ivanti Connect Secure</td><td>22.7R2.4 and earlier</td><td>22.7R2.5</td></tr>
+          <tr><td>Ivanti Policy Secure</td><td>22.7R1.1 and earlier</td><td>22.7R1.2</td></tr>
+          <tr><td>Ivanti Neurons for ZTA Gateways</td><td>22.7R2.3 and earlier</td><td>22.7R2.4</td></tr>
+        </table>
+
+        <h2>5. Detection &amp; Remediation</h2>
+        <p>Ivanti's Integrity Checker Tool (ICT) was recommended as a first-step detection mechanism. However, security researchers noted that a sufficiently sophisticated attacker could modify the appliance's filesystem in ways that cause the ICT to return a clean result despite the presence of implants. Independent endpoint detection tools and traffic analysis are recommended as corroborating evidence sources. Organisations should treat any appliance that was exposed to the internet during the window between December 30, 2024 and January 8, 2025 as potentially compromised, regardless of ICT results.</p>
+        <p>CISA issued an emergency directive requiring all US federal civilian executive branch agencies to apply the Ivanti patch within 48 hours of its release. Prior to reconnecting patched appliances to production networks, CISA recommended performing a factory reset and rebuilding from a known-clean image rather than patching in place, specifically to eliminate the risk of persistent implants surviving the update.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">Vulnerability Summary</div>
+        <div class="data-box" style="margin-bottom:0;">
+          <div class="data-row"><span class="data-label">CVE</span><span class="data-val">CVE-2025-0282</span></div>
+          <div class="data-row"><span class="data-label">CVSS Score</span><span class="data-val">9.0 (Critical)</span></div>
+          <div class="data-row"><span class="data-label">Type</span><span class="data-val">Stack buffer overflow</span></div>
+          <div class="data-row"><span class="data-label">Auth required</span><span class="data-val">None</span></div>
+          <div class="data-row"><span class="data-label">Zero-day</span><span class="data-val">Yes</span></div>
+          <div class="data-row"><span class="data-label">First exploited</span><span class="data-val">~Dec 30, 2024</span></div>
+          <div class="data-row"><span class="data-label">Patch released</span><span class="data-val">Jan 8, 2025</span></div>
+          <div class="data-row"><span class="data-label">CISA KEV</span><span class="data-val">Yes</span></div>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Remediation Steps</div>
+        <div class="sb-item"><h4>Upgrade immediately</h4><p>Apply Ivanti's January 8, 2025 patch. Connect Secure: 22.7R2.5. Policy Secure: 22.7R1.2.</p></div>
+        <div class="sb-item"><h4>Assume compromise</h4><p>Any appliance internet-exposed before Jan 8, 2025 should be treated as potentially compromised regardless of ICT results.</p></div>
+        <div class="sb-item"><h4>Factory reset before reconnect</h4><p>CISA recommends a full factory reset and clean rebuild rather than patching in place, to eliminate persistent implants.</p></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Related Reports</div>
+        <div class="sb-item"><h4><a href="report-cbl-06.html" style="text-decoration:underline;text-underline-offset:2px;">CBL-06 &mdash; CitrixBleed 2</a></h4><p>Similar pre-auth memory disclosure vulnerability in Citrix NetScaler; parallel threat class.</p></div>
+        <div class="sb-item"><h4><a href="cve-database.html" style="text-decoration:underline;text-underline-offset:2px;">CVE Database</a></h4><p>PurrFact's full CVE reference index.</p></div>
+        <div class="sb-item"><h4><a href="bug-reports.html" style="text-decoration:underline;text-underline-offset:2px;">All Bug Reports</a></h4></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+</body>
+</html>

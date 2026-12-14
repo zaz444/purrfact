@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solutions | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999; --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3; --accent:#8b1a1a; --gold:#7a5f28; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.015em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.35rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--ink3); font-style:italic; letter-spacing:0.06em; text-align:center; padding-bottom:1rem; }
+
+    /* NAV */
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+
+    /* LAYOUT */
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 290px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:2rem 2rem 3rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.75rem 1.25rem 3rem; background:var(--bg3); }
+
+    .section-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); border-bottom:1.5px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.8rem; }
+    .page-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.5rem; }
+    .page-deck { font-family:'Source Serif 4',Georgia,serif; font-size:1rem; color:var(--ink2); line-height:1.75; margin-bottom:1.5rem; border-bottom:2px solid var(--ink); padding-bottom:1.25rem; }
+
+    /* ENTRIES */
+    .entry { padding:1.1rem 0; border-bottom:1px solid var(--rule2); }
+    .entry:last-child { border-bottom:none; }
+    .entry-cat { font-family:'IBM Plex Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:0.11em; color:var(--gold); margin-bottom:0.4rem; }
+    .entry h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.05rem; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:0.35rem; }
+    .entry p { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); line-height:1.6; }
+    .entry-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:0.4rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .entry-meta a { color:var(--accent); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:2px; transition:color 0.12s,text-decoration-color 0.12s; }
+    .entry-meta a:hover { color:var(--gold); text-decoration-color:var(--gold); }
+
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 6px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:var(--accent); } .pill-res { color:#2a7a2a; } .pill-rev { color:#1a4f8a; } .pill-warn { color:var(--gold); }
+
+    /* SIDEBAR */
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.9rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.65rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13px; font-weight:700; line-height:1.35; color:var(--ink); margin-bottom:3px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item p a { color:var(--accent); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:2px; transition:color 0.12s,text-decoration-color 0.12s; }
+    .sb-item p a:hover { color:var(--gold); text-decoration-color:var(--gold); }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink4); margin-top:4px; display:flex; align-items:center; gap:5px; }
+
+    /* FOOTER */
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+
+    @media (max-width:760px) {
+      .layout { grid-template-columns:1fr; }
+      .mast-top { grid-template-columns:1fr; text-align:center; gap:1rem; align-items:center; }
+      .mast-meta-right { text-align:center; }
+      footer { flex-direction:column; text-align:center; }
+      .datebar-right { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">
+        Established 2001<br>
+        Peer-Reviewed<br>
+        Open Access
+      </div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">
+        All data sourced &amp; cited<br>
+        Updated continuously<br>
+        No advertising
+      </div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html" class="active">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Solutions &mdash; <strong>Verified Mitigations</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main class="main">
+      <div class="section-label">Solutions</div>
+      <h1 class="page-title">Verified Mitigations &amp; Remediation Guidance</h1>
+      <p class="page-deck">Evidence-based security mitigations drawn from CISA advisories, IBM research, NIST guidance, and peer-reviewed security reports. Effectiveness figures are sourced; no speculative recommendations are included.</p>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; AI &amp; Automation in Security Operations</div>
+        <h2>Extensive use of AI in prevention workflows reduces average breach cost by $2.2 million</h2>
+        <p>IBM's 2024 Cost of a Data Breach Report found that organisations deploying AI and automation extensively across security operations centres reduced their average breach cost by $2.2 million compared to those with no use. Two-thirds of organisations studied deployed AI and automation in some form. Those using it extensively identified and contained breaches nearly 100 days faster on average. Only 31% of organisations used it extensively, suggesting significant room for adoption.</p>
+        <div class="entry-meta"><span class="pill pill-res">Evidence-Based</span><span>$2.2M avg. savings</span><span>&mdash; Source: <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener">IBM CODB Report 2024</a></span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; Patch Management</div>
+        <h2>Average time from vulnerability disclosure to exploitation dropped to 5 days in 2024 &mdash; patch windows are shrinking</h2>
+        <p>By late 2024, the average time for exploitation after a vulnerability's public disclosure had dropped to just five days, according to Google threat intelligence data. This gives organisations an extremely narrow window in which to apply patches before active exploitation begins. For zero-day vulnerabilities, no window exists. CISA's Known Exploited Vulnerabilities catalog mandates patch deadlines for US federal agencies and serves as a practical prioritisation guide for all organisations.</p>
+        <div class="entry-meta"><span class="pill pill-warn">Urgent</span><span>5-day window</span><span>&mdash; Source: Google, via SOCRadar; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a></span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; Incident Response Planning</div>
+        <h2>Organisations with IR teams and tested plans incur 58% lower breach costs: $3.26M vs. $5.29M average</h2>
+        <p>IBM's research found that organisations with dedicated incident response teams that regularly test their plans averaged $3.26M in breach costs &mdash; 58% lower than the $5.29M average for those without. Additionally, organisations using extended detection and response (XDR) solutions accelerated breach detection and containment by approximately one month (275 days vs. 304 days without XDR).</p>
+        <div class="entry-meta"><span class="pill pill-res">Verified</span><span>58% cost reduction</span><span>&mdash; Source: <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener">IBM CODB Report 2024</a></span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; Phased Software Rollouts</div>
+        <h2>CrowdStrike post-incident: phased "concentric rings" update deployment now mandatory to prevent recurrence</h2>
+        <p>Following the July 2024 Falcon Sensor outage that affected 8.5 million systems, CrowdStrike testified before the US House of Representatives in September 2024 and outlined mandatory process changes. Updates are now treated as code updates requiring internal testing and phased rollout using a "system of concentric rings" deployment model. Customers may now choose early adopter, general availability, or opt-out/delay tiers. The incident demonstrated that pushing a single update globally without staged deployment can cause IT outages of historic scale.</p>
+        <div class="entry-meta"><span class="pill pill-res">Implemented</span><span>Post-incident reform</span><span>&mdash; Source: US Congress Hearing, Sep 2024; TechTarget</span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; Access Control</div>
+        <h2>Least-privilege and role-based access control remain the primary defence against access control flaws &mdash; the #1 OWASP category</h2>
+        <p>OWASP testing found that 94% of applications tested had some form of broken access control vulnerability, with an average incidence rate of 3.81% and over 318,000 occurrences in contributed datasets. Access control flaws, including Insecure Direct Object References (IDOR), accounted for a significant share of 2024 breaches. Primary mitigations include enforcing the principle of least privilege, implementing role-based access control (RBAC), applying zero trust principles, and using negative permissions to explicitly deny access where needed.</p>
+        <div class="entry-meta"><span class="pill pill-res">Verified</span><span>OWASP #1 category</span><span>&mdash; Source: <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP</a>; Intigriti 2024; WebSec 2024</span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-cat">Mitigation &mdash; Law Enforcement Engagement (Ransomware)</div>
+        <h2>Involving law enforcement in ransomware incidents saved organisations ~$1 million and allowed 63% to avoid paying ransom</h2>
+        <p>IBM's 2024 research found that ransomware victims who involved law enforcement saved approximately $1 million in breach costs on average (excluding the ransom payment itself for those that paid). Of ransomware victims who engaged law enforcement, 63% were able to avoid paying the ransom entirely. Despite this, many organisations historically avoided law enforcement contact due to reputational concerns.</p>
+        <div class="entry-meta"><span class="pill pill-res">Verified</span><span>~$1M avg. savings</span><span>&mdash; Source: <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener">IBM CODB Report 2024</a></span></div>
+      </div>
+
+    </main>
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">Key Remediation Stats</div>
+        <div class="sb-item"><h4>100 days faster</h4><p>Breach identification and containment when AI &amp; automation used extensively.</p><div class="sm">Source: IBM CODB 2024</div></div>
+        <div class="sb-item"><h4>61 days shorter</h4><p>Breach lifecycle when detected internally vs. disclosed by attacker.</p><div class="sm">Source: IBM CODB 2024</div></div>
+        <div class="sb-item"><h4>$248,000/year saved</h4><p>By organisations with IR teams and robust security testing.</p><div class="sm">Source: IBM CODB 2024</div></div>
+        <div class="sb-item"><h4>$223,000/year saved</h4><p>By organisations with identity and access management solutions.</p><div class="sm">Source: IBM CODB 2024</div></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">CISA Guidance</div>
+        <div class="sb-item">
+          <h4>Known Exploited Vulnerabilities Catalog</h4>
+          <p>CISA maintains a live catalog of actively exploited CVEs with mandatory patch deadlines for US federal agencies. Recommended as a prioritisation tool for all organisations. Available at <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">cisa.gov/known-exploited-vulnerabilities-catalog</a>.</p>
+        </div>
+        <div class="sb-item">
+          <h4>Secure by Design</h4>
+          <p>CISA's <a href="https://www.cisa.gov/securebydesign" target="_blank" rel="noopener">Secure by Design</a> initiative urges software manufacturers to build security into products by default, reducing the burden on end users to apply post-release patches.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+
+</body>
+</html>

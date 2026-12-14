@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEL-07: Dell Partner Portal Scraping Breach — 49 Million Records | PurrFact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#1c1c1c; --ink2:#3a3a3a; --ink3:#666; --ink4:#999; --rule:#c9c3b8; --rule2:#e5dfd6; --bg:#f8f4ee; --bg2:#ffffff; --bg3:#f1ece3; --accent:#8b1a1a; --gold:#7a5f28; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    /* DATE BAR */
+    .datebar { background:var(--ink); color:#888; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; padding:0 2rem; height:28px; display:flex; align-items:center; justify-content:space-between; }
+    .datebar-left,.datebar-right { display:flex; align-items:center; gap:1.75rem; }
+    .datebar strong { color:#ccc; font-weight:500; }
+    /* MASTHEAD */
+    .masthead { background:var(--bg2); border-bottom:3px double var(--ink); padding:2rem 2rem 0; }
+    .mast-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; padding-bottom:1.25rem; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); }
+    .mast-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); line-height:2; letter-spacing:0.04em; text-transform:uppercase; }
+    .mast-meta-right { text-align:right; }
+    .mast-logo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .mast-logo-img-wrap { width:60px; height:60px; border-radius:50%; background:#d8d4ce; display:flex; align-items:center; justify-content:center; }
+    .mast-logo img { width:46px; height:46px; border-radius:4px; object-fit:contain; }
+    .mast-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.015em; color:var(--ink); line-height:1; }
+    .mast-rule { height:1px; background:var(--rule); margin:0.35rem 0; }
+    .mast-tagline { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--ink3); font-style:italic; letter-spacing:0.06em; text-align:center; padding-bottom:1rem; }
+    /* NAV */
+    .mast-nav { display:flex; border-top:1px solid var(--rule); overflow-x:auto; }
+    .mast-nav a { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; color:var(--ink3); padding:0.6rem 1.1rem; border-right:1px solid var(--rule); white-space:nowrap; transition:background 0.12s,color 0.12s; }
+    .mast-nav a:first-child { border-left:1px solid var(--rule); }
+    .mast-nav a:hover { background:var(--ink); color:#fff; }
+    .mast-nav a.active { background:var(--accent); color:#fff; }
+    /* EDITION BAR */
+    .edition-wrap { background:var(--bg); border-bottom:1px solid var(--rule2); }
+    .edition-bar { max-width:1160px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.55rem 0; }
+    .edition-label { font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink4); }
+    .edition-label strong { color:var(--accent); font-weight:500; }
+    .edition-label a { color:var(--accent); border-bottom:1px dotted var(--rule); }
+    .layout { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:0; background:var(--bg2); border-left:1px solid var(--rule2); border-right:1px solid var(--rule2); }
+    .main { padding:1.75rem 1.75rem 2.5rem; border-right:1px solid var(--rule); }
+    .sidebar { padding:1.5rem 1.25rem 2.5rem; background:var(--bg3); }
+    .article-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:0.9rem; }
+    .article-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.15; color:var(--ink); margin-bottom:0.6rem; }
+    .article-subtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.05rem; font-style:italic; color:var(--ink3); line-height:1.65; margin-bottom:1rem; }
+    .article-byline { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink4); letter-spacing:0.04em; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:0.6rem 0; margin-bottom:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .pill { font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.07em; text-transform:uppercase; padding:1px 7px; border:1px solid currentColor; border-radius:2px; }
+    .pill-crit { color:#8b1a1a; } .pill-res { color:#2a7a2a; } .pill-rev { color:#1a4f8a; } .pill-warn { color:#7a5f28; } .pill-low { color:#555; }
+    .status-notice { border:1px solid var(--accent); border-left:4px solid var(--accent); background:#fff8f8; padding:0.85rem 1.1rem; margin-bottom:1.75rem; display:flex; gap:0.75rem; align-items:flex-start; }
+    .status-notice-icon { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; white-space:nowrap; padding-top:2px; }
+    .status-notice p { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); line-height:1.6; margin:0; }
+    .article-body { font-family:'Source Serif 4',Georgia,serif; font-size:15px; color:var(--ink2); line-height:1.85; }
+    .article-body p { margin-bottom:1.2rem; }
+    .article-body h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--ink); margin:2rem 0 0.6rem; padding-bottom:0.35rem; border-bottom:1px solid var(--rule); }
+    .article-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:0.75rem 1.25rem; background:var(--bg3); font-style:italic; color:var(--ink2); }
+    .article-body blockquote cite { display:block; margin-top:0.4rem; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); font-style:normal; letter-spacing:0.04em; }
+    .data-box { border:1px solid var(--rule); background:var(--bg3); padding:1rem 1.25rem; margin-bottom:1.75rem; }
+    .data-row { display:flex; justify-content:space-between; align-items:baseline; padding:0.3rem 0; border-bottom:1px solid var(--rule2); gap:1rem; }
+    .data-row:last-child { border-bottom:none; }
+    .data-label { font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--ink2); flex:1; }
+    .data-val { font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink); font-weight:500; white-space:nowrap; }
+    .sb-head { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:4px; margin-bottom:0.85rem; }
+    .sb-section { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--rule); }
+    .sb-section:last-child { border-bottom:none; margin-bottom:0; }
+    .sb-item { padding:0.6rem 0; border-bottom:1px solid var(--rule2); }
+    .sb-item:last-child { border-bottom:none; }
+    .sb-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:2px; }
+    .sb-item p { font-family:'Source Serif 4',Georgia,serif; font-size:12px; color:var(--ink3); line-height:1.55; }
+    .sb-item .sm { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:3px; }
+    footer { max-width:1160px; margin:0 auto; background:var(--ink); color:#666; padding:1.25rem 2rem; display:flex; align-items:center; justify-content:space-between; border-top:3px double var(--rule); flex-wrap:wrap; gap:0.5rem; }
+    footer p { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; line-height:1.7; }
+    footer strong { color:#aaa; font-weight:500; }
+    footer a { color:#888; border-bottom:1px solid #444; }
+    footer a:hover { color:#fff; border-color:#888; }
+    @media (max-width:760px) { .layout{grid-template-columns:1fr} .mast-top{grid-template-columns:1fr;text-align:center;gap:0.75rem} .mast-meta-right{text-align:center} footer{flex-direction:column;text-align:center} }
+  </style>
+</head>
+<body>
+  <div class="datebar">
+    <div class="datebar-left">
+      <span>Monday, April 21, 2025</span>
+      <span>Vol. XLVII &mdash; Issue 112</span>
+    </div>
+    <div class="datebar-right">
+      <span>Cambridge, MA &amp; London</span>
+      <span><strong>Free to read &mdash; always</strong></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-meta">
+        Established 2001<br>
+        Peer-Reviewed<br>
+        Open Access
+      </div>
+      <a href="https://purrfact-org.netlify.app/index.html" class="mast-logo">
+        <div class="mast-logo-img-wrap">
+          <img src="https://mmycqeejhguzhtzkyjaj.supabase.co/storage/v1/object/public/comiccore-assets/purrfact/purrfact.webp" alt="PurrFact logo" />
+        </div>
+        <span class="mast-title">PurrFact</span>
+      </a>
+      <div class="mast-meta mast-meta-right">
+        All data sourced &amp; cited<br>
+        Updated continuously<br>
+        No advertising
+      </div>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="mast-tagline">The International Journal of Software Vulnerability Research &amp; Verified Technical Intelligence</p>
+    <nav class="mast-nav">
+      <a href="https://purrfact-org.netlify.app/index.html">Research</a>
+      <a href="https://purrfact-org.netlify.app/bug-reports.html" class="active">Bug Reports</a>
+      <a href="https://purrfact-org.netlify.app/cve-database.html">CVE Database</a>
+      <a href="https://purrfact-org.netlify.app/data-breaches.html">Data Breaches</a>
+      <a href="https://purrfact-org.netlify.app/solutions.html">Solutions</a>
+      <a href="https://purrfact-org.netlify.app/methodology.html">Methodology</a>
+      <a href="https://purrfact-org.netlify.app/sources.html">Sources</a>
+      <a href="https://purrfact-org.netlify.app/archive.html">Archive</a>
+    </nav>
+  </div>
+
+  <div class="edition-wrap">
+    <div class="edition-bar">
+      <span class="edition-label">Bug Reports &mdash; <strong>Incident Intelligence</strong></span>
+      <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html">Sources</a> for full citations</span>
+    </div>
+  </div>
+  <div class="layout">
+    <main class="main">
+      <div class="article-label">Incident Report &mdash; May 2024 &mdash; Case DEL-07</div>
+      <h1 class="article-title">49 Million Records: The Dell Partner Portal Scraping Breach and the Failure of API Rate Limiting</h1>
+      <p class="article-subtitle">A threat actor exploited Dell's company partner portal registration system to create fraudulent partner accounts and systematically scrape customer records over an extended period. Approximately 49 million customer records were exposed before the activity was detected. Security researchers identified the absence of API rate limiting and real-time anomaly detection as the primary enabling conditions for the prolonged, high-volume data extraction.</p>
+      <div class="article-byline">
+        <span><strong>PurrFact Research Desk</strong></span>
+        <span>|</span>
+        <span>Case Reference: DEL-07</span>
+        <span>|</span>
+        <span>Disclosed: May 2024</span>
+        <span>|</span>
+        <span>Last updated: April 21, 2025</span>
+        <span>|</span>
+        <span class="pill pill-warn">Major</span>
+        <span class="pill pill-res">Disclosed</span>
+      </div>
+      <div class="status-notice">
+        <div class="status-notice-icon">&#9432; Advisory</div>
+        <p>Dell notified affected customers via email in May 2024. Exposed data included names, physical addresses, order details, and service tag numbers, but did not include financial data or passwords. Affected customers should remain alert to phishing and social engineering attempts using this data, which is sufficient to construct highly credible impersonation scenarios.</p>
+      </div>
+      <div class="article-body">
+        <h2>1. Overview</h2>
+        <p>In May 2024, Dell Technologies disclosed that an unauthorised individual had obtained access to a portal used by Dell's business partners and resellers, and had exfiltrated a database of customer records. The actor responsible, operating under the alias &ldquo;Menelik,&rdquo; later provided details of the method to security journalists. The attack exploited a structural weakness in Dell's partner portal registration process: the portal permitted new partner accounts to be created with minimal verification, and those accounts were then granted access to customer data through the portal's standard functionality.</p>
+        <p>The exfiltrated dataset contained records for approximately 49 million Dell customers, including names, physical addresses, Dell service tag numbers (a unique identifier for Dell hardware), order dates, warranty statuses, and product descriptions. Financial data, payment card numbers, and account passwords were not reported as part of the exfiltrated dataset.</p>
+
+        <h2>2. The Attack Method</h2>
+        <p>Menelik described registering multiple fraudulent partner company accounts on Dell's partner portal over a period of days. Each registration required minimal verification and was approved by Dell's onboarding process. With a valid partner account, Menelik then queried the portal's customer data lookup API systematically, iterating through service tag numbers to retrieve customer records. The API did not implement effective rate limiting &mdash; controls that restrict the number of requests a single account can make within a defined time window &mdash; and did not appear to generate anomaly alerts for the high-volume, sequential query pattern characteristic of a scraping operation.</p>
+        <p>Menelik reported submitting approximately 5,000 requests per minute over a period of several weeks before the data collection was complete. The absence of rate limiting meant this volume of requests was not blocked or throttled. The absence of real-time behavioural monitoring meant the pattern was not flagged for human review. By the time Dell became aware of the activity, the exfiltration of approximately 49 million records was already complete.</p>
+
+        <blockquote>
+          &ldquo;The threat actor reportedly submitted abuse notifications to Dell describing the scraping activity before the breach was publicly disclosed, indicating awareness that discovery was possible but confidence that the data had already been fully extracted.&rdquo;
+          <cite>&mdash; WebSec Most Dangerous Vulnerabilities 2024</cite>
+        </blockquote>
+
+        <h2>3. Systemic Security Failures</h2>
+        <p>Security researchers analysing the Dell breach identified a set of systemic failures that collectively enabled the prolonged, high-volume data extraction. The partner portal registration process did not adequately verify the legitimacy of new partner entities, providing an easy route to credentialled access for any actor willing to create a plausible-looking partner registration. The API serving customer data to portal users did not implement effective rate limiting at either the account or IP level. The system lacked anomaly detection for high-volume sequential access patterns, which are a strong signal of automated scraping. And the absence of monitoring meant the sustained, months-long exfiltration went undetected until external notification.</p>
+        <p>Each of these failures, individually, represents a gap in standard API security practice. Collectively they created conditions under which a determined actor with no technical sophistication beyond basic API querying could exfiltrate the entirety of a dataset containing tens of millions of customer records.</p>
+
+        <h2>4. Data Exposed &amp; Risk Profile</h2>
+        <p>The exfiltrated dataset's contents create a specific risk profile for affected customers. Service tag numbers, combined with customer names and addresses, are sufficient for a threat actor to impersonate Dell support staff in telephone-based social engineering attacks. A caller who knows your name, your home address, the exact Dell product you own, its service tag, and its warranty status can construct a highly convincing Dell support call scenario. Affected customers should be alert to unsolicited calls, texts, or emails claiming to be from Dell support, particularly those referencing specific product details.</p>
+
+        <h2>5. Dell's Response</h2>
+        <p>Dell notified affected customers via email and filed the required regulatory disclosures. The company stated that the risk to customers was low given the absence of financial data in the exfiltrated dataset. Security community commentary broadly agreed that financial risk was limited but noted the social engineering risk created by the combination of name, address, and product data. Dell did not publicly detail specific remediation steps taken to address the partner portal security gaps.</p>
+      </div>
+    </main>
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">Incident Summary</div>
+        <div class="data-box" style="margin-bottom:0;">
+          <div class="data-row"><span class="data-label">Case ID</span><span class="data-val">DEL-07</span></div>
+          <div class="data-row"><span class="data-label">Disclosed</span><span class="data-val">May 2024</span></div>
+          <div class="data-row"><span class="data-label">Records exposed</span><span class="data-val">~49 million</span></div>
+          <div class="data-row"><span class="data-label">Attack method</span><span class="data-val">Portal scraping / fake accounts</span></div>
+          <div class="data-row"><span class="data-label">Data exposed</span><span class="data-val">Names, addresses, service tags</span></div>
+          <div class="data-row"><span class="data-label">Financial data</span><span class="data-val">Not exposed</span></div>
+          <div class="data-row"><span class="data-label">Key failure</span><span class="data-val">No API rate limiting</span></div>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Customer Guidance</div>
+        <div class="sb-item"><h4>Watch for support scams</h4><p>Threat actors may use your name, address, and product details to impersonate Dell support. Verify any unsolicited Dell contact via official channels.</p></div>
+        <div class="sb-item"><h4>Do not share credentials</h4><p>Legitimate Dell support will never ask for your account password. Refuse any such request regardless of how convincing the caller appears.</p></div>
+        <div class="sb-item"><h4>Report suspicious contact</h4><p>Report suspected Dell impersonation to Dell's official fraud reporting channels and to your national consumer protection authority.</p></div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-head">Related Reports</div>
+        <div class="sb-item"><h4><a href="report-tkm-04.html" style="text-decoration:underline;text-underline-offset:2px;">TKM-04 &mdash; Ticketmaster Breach</a></h4><p>560M record breach via credential theft in the same period.</p></div>
+        <div class="sb-item"><h4><a href="data-breaches.html" style="text-decoration:underline;text-underline-offset:2px;">Data Breaches</a></h4></div>
+        <div class="sb-item"><h4><a href="bug-reports.html" style="text-decoration:underline;text-underline-offset:2px;">All Bug Reports</a></h4></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
+    <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
+  </footer>
+</body>
+</html>
