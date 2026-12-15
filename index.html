@@ -454,6 +454,27 @@
       footer { flex-direction: column; text-align: center; }
       .datebar-right { display: none; }
     }
+
+    /* ── REPORT LIBRARY ── */
+    .lib-intro { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 1.1rem; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink4); margin-bottom:1.25rem; }
+    .lib-intro strong { color:var(--ink); font-weight:500; }
+    .lib-intro a { margin-left:auto; color:var(--accent); border-bottom:1px dotted var(--rule); }
+    .rep-group { margin-bottom:1.6rem; }
+    .rep-group-head { display:flex; align-items:baseline; gap:0.8rem; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:0.4rem; margin-bottom:0.8rem; }
+    .rep-group-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; font-weight:700; color:var(--ink); }
+    .rep-group-head span { font-family:'Source Serif 4',Georgia,serif; font-size:12px; font-style:italic; color:var(--ink4); }
+    .rep-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+    .rep-card { display:flex; flex-direction:column; background:var(--bg2); border:1px solid var(--rule2); border-top:2px solid var(--ink); padding:0.9rem 1rem 0.8rem; transition:border-color 0.12s, box-shadow 0.12s, transform 0.12s; }
+    .rep-card:hover { border-color:var(--accent); border-top-color:var(--accent); box-shadow:0 2px 8px rgba(0,0,0,0.07); transform:translateY(-1px); }
+    .rep-top { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem; }
+    .rep-id { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:0.1em; color:var(--accent); }
+    .rep-pills { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    .rep-card h3 { font-family:'Playfair Display',Georgia,serif; font-size:0.97rem; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:0.4rem; }
+    .rep-card:hover h3 { color:var(--accent); }
+    .rep-card p { font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; line-height:1.6; color:var(--ink3); flex:1; margin-bottom:0.7rem; }
+    .rep-foot { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; border-top:1px solid var(--rule2); padding-top:0.5rem; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink4); }
+    .rep-go { color:var(--accent); letter-spacing:0.05em; text-transform:uppercase; }
+    @media (max-width: 760px) { .rep-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -461,7 +482,7 @@
   <!-- DATE BAR -->
   <div class="datebar">
     <div class="datebar-left">
-      <span>Monday, April 21, 2025</span>
+      <span>Tue, Dec 15, 2026</span>
       <span>Vol. XLVII &mdash; Issue 112</span>
     </div>
     <div class="datebar-right">
@@ -507,7 +528,7 @@
 
   <div style="background:var(--bg); border-bottom:1px solid var(--rule2);">
     <div class="edition-bar">
-      <span class="edition-label">Latest Edition &mdash; <strong>April 2025</strong></span>
+      <span class="edition-label">Latest Edition &mdash; <strong>December 2026</strong></span>
       <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html" style="color:var(--accent); border-bottom:1px dotted var(--rule);">Sources</a> for full citations</span>
     </div>
   </div>
@@ -528,6 +549,109 @@
           <span>|</span>
           Published April 21, 2025
           <span class="pill pill-crit">Critical Reading</span>
+        </div>
+      </div>
+
+            <!-- REPORT LIBRARY -->
+      <div class="section-label">Report Library</div>
+      <div class="lib-intro">
+        <span><strong>13</strong> reports</span>
+        <span>5 incidents</span>
+        <span>3 vulnerabilities</span>
+        <span>5 bug studies</span>
+        <a href="bug-reports.html">Browse all &rarr;</a>
+      </div>
+      <div class="rep-group">
+        <div class="rep-group-head"><h2>Incidents &amp; Breaches</h2><span>Real-world outages, breaches and incident analysis</span></div>
+        <div class="rep-grid">
+          <a class="rep-card" href="report-csf-01.html">
+            <div class="rep-top"><span class="rep-id">CSF-01</span><span class="rep-pills"><span class="pill pill-crit">Critical</span><span class="pill pill-res">Post-Incident</span></span></div>
+            <h3>78 Minutes That Grounded the World</h3>
+            <p>A faulty CrowdStrike content update crashed 8.5 million Windows systems at once.</p>
+            <div class="rep-foot"><span>Jul 2024</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-tkm-04.html">
+            <div class="rep-top"><span class="rep-id">TKM-04</span><span class="rep-pills"><span class="pill pill-crit">Critical</span><span class="pill pill-res">Disclosed</span></span></div>
+            <h3>560 Million Records: The Ticketmaster Breach</h3>
+            <p>ShinyHunters exploited a third-party support portal to exfiltrate user and payment data.</p>
+            <div class="rep-foot"><span>May 2024</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-del-07.html">
+            <div class="rep-top"><span class="rep-id">DEL-07</span><span class="rep-pills"><span class="pill pill-warn">Major</span><span class="pill pill-res">Disclosed</span></span></div>
+            <h3>49 Million Records: The Dell Partner Portal Breach</h3>
+            <p>Fraudulent partner accounts scraped customer records, exposing API rate-limiting failures.</p>
+            <div class="rep-foot"><span>May 2024</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-ia-05.html">
+            <div class="rep-top"><span class="rep-id">IA-05</span><span class="rep-pills"><span class="pill pill-crit">Critical</span><span class="pill pill-res">Disclosed</span></span></div>
+            <h3>Archive Interrupted: The Internet Archive Breach</h3>
+            <p>31 million accounts exposed, alongside a JavaScript injection and a concurrent DDoS.</p>
+            <div class="rep-foot"><span>Oct 2024</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-vox-20.html">
+            <div class="rep-top"><span class="rep-id">VOX-20</span><span class="rep-pills"><span class="pill pill-warn">Misinformation</span><span class="pill pill-res">Resolved</span></span></div>
+            <h3>Not Real ATC: A Language-Swap Dare Mistaken for an Incident</h3>
+            <p>Two flight-sim hobbyists, no real air traffic control, and a six-language relay that spread it as fact.</p>
+            <div class="rep-foot"><span>Mar 2025</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="rep-group">
+        <div class="rep-group-head"><h2>Vulnerabilities</h2><span>Critical CVEs and active exploitation</span></div>
+        <div class="rep-grid">
+          <a class="rep-card" href="report-ics-02.html">
+            <div class="rep-top"><span class="rep-id">ICS-02</span><span class="rep-pills"><span class="pill pill-crit">Critical</span><span class="pill pill-res">Patched</span></span></div>
+            <h3>No Credentials Required: Ivanti Connect Secure Zero-Day</h3>
+            <p>Stack buffer overflow giving unauthenticated remote code execution, exploited before a patch existed.</p>
+            <div class="rep-foot"><span>CVE-2025-0282</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-atc-03.html">
+            <div class="rep-top"><span class="rep-id">ATC-03</span><span class="rep-pills"><span class="pill pill-crit">CVSS 10.0</span><span class="pill pill-warn">CISA KEV</span></span></div>
+            <h3>Maximum Severity: Atlassian Confluence Template Injection</h3>
+            <p>A CVSS 10.0 unauthenticated RCE that was still found unpatched in 2025.</p>
+            <div class="rep-foot"><span>CVE-2023-22527</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-cbl-06.html">
+            <div class="rep-top"><span class="rep-id">CBL-06</span><span class="rep-pills"><span class="pill pill-crit">Critical</span><span class="pill pill-warn">Active Exploitation</span></span></div>
+            <h3>CitrixBleed 2: NetScaler Memory Disclosure</h3>
+            <p>Out-of-bounds reads leak session tokens, enabling session hijacking and MFA bypass.</p>
+            <div class="rep-foot"><span>CVE-2025-5777</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="rep-group">
+        <div class="rep-group-head"><h2>Community Bug Studies</h2><span>Recurring defects documented across user reports</span></div>
+        <div class="rep-grid">
+          <a class="rep-card" href="report-egr-03.html">
+            <div class="rep-top"><span class="rep-id">EGR-03</span><span class="rep-pills"><span class="pill pill-low">Low</span><span class="pill pill-res">Workaround</span></span></div>
+            <h3>Blank Glyphs: Emoji Rendering in Electron Apps</h3>
+            <p>Custom status emoji appear as blank boxes on systems with older GPU drivers.</p>
+            <div class="rep-foot"><span>Confirmed</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-nbp-07.html">
+            <div class="rep-top"><span class="rep-id">NBP-07</span><span class="rep-pills"><span class="pill pill-low">Low</span><span class="pill pill-warn">Recurring</span></span></div>
+            <h3>Phantom Unread: Discord Mobile Badge Persistence</h3>
+            <p>Notification badges stay lit after every message has been read.</p>
+            <div class="rep-foot"><span>Confirmed recurring</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-mv3-19.html">
+            <div class="rep-top"><span class="rep-id">MV3-19</span><span class="rep-pills"><span class="pill pill-warn">Monitor</span><span class="pill pill-low">Low</span></span></div>
+            <h3>Title Contamination: Manifest V3 Tab Title Injection</h3>
+            <p>Extensions inject unexpected strings into page titles under certain timing conditions.</p>
+            <div class="rep-foot"><span>Monitoring</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-acw-12.html">
+            <div class="rep-top"><span class="rep-id">ACW-12</span><span class="rep-pills"><span class="pill pill-warn">Monitor</span><span class="pill pill-low">Low&ndash;Moderate</span></span></div>
+            <h3>Silent Corruption: Android Cache Partial Writes</h3>
+            <p>Storage pressure causes silent partial cache writes and wrong displayed values.</p>
+            <div class="rep-foot"><span>Monitoring</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
+          <a class="rep-card" href="report-awi-05.html">
+            <div class="rep-top"><span class="rep-id">AWI-05</span><span class="rep-pills"><span class="pill pill-warn">Monitor</span><span class="pill pill-warn">PUA Adjacent</span></span></div>
+            <h3>Collateral Interference: Adware and Windows App Storage</h3>
+            <p>Adware-category software incidentally corrupts desktop application local storage.</p>
+            <div class="rep-foot"><span>Monitoring</span><span class="rep-go">Read report &rarr;</span></div>
+          </a>
         </div>
       </div>
 
