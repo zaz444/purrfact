@@ -475,6 +475,19 @@
     .rep-foot { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; border-top:1px solid var(--rule2); padding-top:0.5rem; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink4); }
     .rep-go { color:var(--accent); letter-spacing:0.05em; text-transform:uppercase; }
     @media (max-width: 760px) { .rep-grid { grid-template-columns:1fr; } }
+
+    /* ── PROMO STRIP ── */
+    .promo-strip { background:var(--bg3); border-bottom:1px solid var(--rule2); }
+    .promo-strip-inner { max-width:1160px; margin:0 auto; padding:0.7rem 0; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+    .promo-strip-label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+    .promo-strip input { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; padding:0.4rem 0.6rem; border:1px solid var(--rule); background:var(--bg2); color:var(--ink); width:150px; }
+    .promo-strip input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+    .promo-strip button { font-family:'IBM Plex Sans',sans-serif; font-size:10.5px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; padding:0.45rem 1rem; background:var(--ink); color:#fff; border:none; cursor:pointer; }
+    .promo-strip button:hover { background:var(--accent); }
+    .promo-strip-msg { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); }
+    .promo-strip-msg a.btn { display:inline-block; padding:0.4rem 0.9rem; background:var(--accent); color:#fff; font-size:10.5px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; }
+    .promo-strip-msg a.btn:hover { background:var(--ink); }
+    @media (max-width: 760px) { .promo-strip-inner { padding:0.7rem 1rem; } }
   </style>
 </head>
 <body>
@@ -530,6 +543,16 @@
     <div class="edition-bar">
       <span class="edition-label">Latest Edition &mdash; <strong>December 2026</strong></span>
       <span class="edition-label">All statistics drawn from named, primary sources &mdash; see <a href="sources.html" style="color:var(--accent); border-bottom:1px dotted var(--rule);">Sources</a> for full citations</span>
+    </div>
+  </div>
+
+  <!-- PROMO CODE -->
+  <div class="promo-strip">
+    <div class="promo-strip-inner">
+      <span class="promo-strip-label">Have a promo code?</span>
+      <input id="promo-code" type="text" placeholder="ENTER CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Promo code" />
+      <button id="promo-redeem" type="button">Redeem</button>
+      <span id="promo-msg" class="promo-strip-msg" role="status" aria-live="polite"></span>
     </div>
   </div>
 
@@ -851,6 +874,28 @@
     <p>&copy; 2025 PurrFact Research &nbsp;|&nbsp; All statistics sourced from named, peer-reviewed reports and primary datasets &nbsp;|&nbsp; <a href="methodology.html">Methodology</a> &nbsp;|&nbsp; <a href="sources.html">Sources</a></p>
     <p>Last updated: April 21, 2025 &nbsp;|&nbsp; <strong>No content is fabricated or AI-generated without citation</strong></p>
   </footer>
+
+  <script>
+    (function () {
+      var CODES = { "GEO": "https://youtube.com/playlist?list=PLYNm4ALfjp-8&si=r6xpQb1Fh_x-85DE" };
+      var input = document.getElementById('promo-code');
+      var msg = document.getElementById('promo-msg');
+      function redeem() {
+        var url = CODES[input.value.trim().toUpperCase()];
+        msg.textContent = '';
+        if (url) {
+          var a = document.createElement('a');
+          a.className = 'btn'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'Access unlocked \u2014 open playlist \u2192';
+          msg.appendChild(a);
+        } else {
+          msg.textContent = 'That code isn\u2019t valid.';
+        }
+      }
+      document.getElementById('promo-redeem').addEventListener('click', redeem);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') redeem(); });
+    })();
+  </script>
 
 </body>
 </html>
