@@ -1,0 +1,89 @@
+/* PurrFact shared styles: dark mode + PurrDeviceAcc */
+
+/* ── DARK MODE ── */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink:#ece8e0; --ink2:#d2cdc3; --ink3:#a9a49a; --ink4:#8b867c;
+  --rule:#3e3b36; --rule2:#2f2d29;
+  --bg:#151412; --bg2:#1d1c19; --bg3:#252320;
+  --accent:#e57373; --gold:#d6b46c;
+}
+/* Elements that used the dark "ink" colour as a background */
+html[data-theme="dark"] .datebar,
+html[data-theme="dark"] footer { background:#0e0d0c; }
+html[data-theme="dark"] .mast-nav a:hover,
+html[data-theme="dark"] .study-card-link,
+html[data-theme="dark"] .promo-row button,
+html[data-theme="dark"] .promo-strip button,
+html[data-theme="dark"] .pd-btn { background:#3a3733; color:#fff; }
+html[data-theme="dark"] .mast-nav a.active,
+html[data-theme="dark"] .promo-unlocked a.btn,
+html[data-theme="dark"] .promo-strip-msg a.btn,
+html[data-theme="dark"] .promo-row button:hover,
+html[data-theme="dark"] .promo-strip button:hover,
+html[data-theme="dark"] .study-card-link:hover,
+html[data-theme="dark"] .pd-btn:hover,
+html[data-theme="dark"] .pd-btn.primary { background:#9b2c2c; color:#fff; }
+html[data-theme="dark"] .promo-unlocked a.btn:hover,
+html[data-theme="dark"] .promo-strip-msg a.btn:hover { background:#3a3733; }
+html[data-theme="dark"] .status-notice { background:#2a1c1c; }
+html[data-theme="dark"] .status-notice-icon { color:#ff9a9a; }
+/* Status pills */
+html[data-theme="dark"] .pill-crit { color:#ff9a9a; }
+html[data-theme="dark"] .pill-res  { color:#7fd67f; }
+html[data-theme="dark"] .pill-rev  { color:#8ebcf0; }
+html[data-theme="dark"] .pill-warn { color:#d6b46c; }
+html[data-theme="dark"] .pill-low  { color:#b0aca3; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select { background:var(--bg); color:var(--ink); }
+
+/* ── THEME TOGGLE BUTTON ── */
+.pd-theme-toggle {
+  position:fixed; right:16px; bottom:16px; z-index:50;
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--rule); background:var(--bg2); color:var(--ink);
+  font-size:18px; line-height:1; cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,0.18);
+}
+.pd-theme-toggle:hover { border-color:var(--accent); }
+.pd-theme-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+/* ── PURRDEVICEACC PAGE ── */
+.pd-wrap { max-width:720px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+.pd-card { background:var(--bg2); border:1px solid var(--rule); border-top:3px solid var(--accent); padding:1.75rem; margin-bottom:1.5rem; }
+.pd-card h1 { font-family:'Playfair Display',Georgia,serif; font-size:1.8rem; line-height:1.2; margin-bottom:0.5rem; color:var(--ink); }
+.pd-card h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.1rem; margin-bottom:0.75rem; color:var(--ink); }
+.pd-deck { font-family:'Source Serif 4',Georgia,serif; color:var(--ink2); line-height:1.7; margin-bottom:0.5rem; }
+.pd-note { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink3); line-height:1.6; border-left:3px solid var(--rule); padding-left:0.75rem; margin-top:1rem; }
+.pd-warn { display:none; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); border:1px solid var(--accent); padding:0.6rem 0.8rem; margin-bottom:1rem; }
+.pd-field { margin-bottom:1.1rem; }
+.pd-field label, .pd-label { display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); margin-bottom:0.35rem; }
+.pd-field input[type=text], .pd-field textarea, .pd-field select { width:100%; font-family:'IBM Plex Sans',sans-serif; font-size:14px; padding:0.6rem 0.7rem; border:1px solid var(--rule); background:var(--bg); color:var(--ink); }
+.pd-field textarea { min-height:84px; resize:vertical; }
+.pd-field input:focus, .pd-field textarea:focus, .pd-field select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+.pd-count { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); text-align:right; margin-top:2px; }
+.pd-avatars { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.pd-avatars label { margin:0; cursor:pointer; }
+.pd-avatars input { position:absolute; opacity:0; pointer-events:none; }
+.pd-avatars span { display:flex; align-items:center; justify-content:center; width:44px; height:44px; font-size:22px; border:1px solid var(--rule); background:var(--bg); border-radius:50%; letter-spacing:0; }
+.pd-avatars input:checked + span { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+.pd-avatars input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+.pd-actions { display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; margin-top:1.25rem; }
+.pd-btn { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; padding:0.65rem 1.2rem; background:var(--ink); color:var(--bg2); border:none; cursor:pointer; }
+.pd-btn:hover { background:var(--accent); color:#fff; }
+.pd-btn.primary { background:var(--accent); color:#fff; }
+.pd-btn.primary:hover { background:var(--ink); color:var(--bg2); }
+.pd-btn.ghost { background:transparent; color:var(--ink3); border:1px solid var(--rule); }
+.pd-btn.ghost:hover { color:var(--accent); border-color:var(--accent); background:transparent; }
+.pd-status { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#2a7a2a; }
+html[data-theme="dark"] .pd-status { color:#7fd67f; }
+.pd-status.err { color:var(--accent); }
+.pd-preview { display:flex; gap:1rem; align-items:center; }
+.pd-preview-av { flex:none; width:64px; height:64px; border-radius:50%; background:var(--bg3); border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:32px; }
+.pd-preview-name { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--ink); overflow-wrap:anywhere; }
+.pd-preview-bio { font-family:'Source Serif 4',Georgia,serif; font-size:14px; color:var(--ink2); line-height:1.6; overflow-wrap:anywhere; white-space:pre-wrap; }
+.pd-preview-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink4); margin-top:0.35rem; }
+@media (max-width:760px) { .pd-card { padding:1.25rem; } }
+html[data-theme="dark"] .pd-btn.ghost { background:transparent; color:var(--ink3); border:1px solid var(--rule); }
+html[data-theme="dark"] .pd-btn.ghost:hover { background:transparent; color:var(--accent); border-color:var(--accent); }
