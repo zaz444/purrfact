@@ -454,6 +454,49 @@
       footer { flex-direction: column; text-align: center; }
       .datebar-right { display: none; }
     }
+
+    /* ── 1:1 CROPPED PROFILE PICTURES ── */
+    .pd-avatars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 0.6rem;
+    }
+    .pd-avatars label {
+      aspect-ratio: 1 / 1;
+      display: block;
+      cursor: pointer;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--rule);
+    }
+    .pd-avatars input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pd-avatars img.pd-av-img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .pd-avatars label:has(input:checked) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .pd-preview-av {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+    .pd-preview-av img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
   
     /* ── PROMO ── */
     .promo-wrap { max-width: 560px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
@@ -546,7 +589,15 @@
       </div>
       <div class="pd-field">
         <span class="pd-label">Avatar</span>
-        <div class="pd-avatars" id="pd-avatars"><label><input type="radio" name="avatar" value="🐱"><span>🐱</span></label><label><input type="radio" name="avatar" value="🐾"><span>🐾</span></label><label><input type="radio" name="avatar" value="🐟"><span>🐟</span></label><label><input type="radio" name="avatar" value="🧶"><span>🧶</span></label><label><input type="radio" name="avatar" value="🦉"><span>🦉</span></label><label><input type="radio" name="avatar" value="🐯"><span>🐯</span></label><label><input type="radio" name="avatar" value="🌙"><span>🌙</span></label><label><input type="radio" name="avatar" value="☀️"><span>☀️</span></label><label><input type="radio" name="avatar" value="🔒"><span>🔒</span></label><label><input type="radio" name="avatar" value="⭐"><span>⭐</span></label></div>
+        <div class="pd-avatars" id="pd-avatars">
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1756.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1756.jpeg" alt="Profile picture IMG_1756"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1757.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1757.jpeg" alt="Profile picture IMG_1757"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1758.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1758.jpeg" alt="Profile picture IMG_1758"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1759.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1759.jpeg" alt="Profile picture IMG_1759"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1760.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1760.jpeg" alt="Profile picture IMG_1760"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1761.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1761.jpeg" alt="Profile picture IMG_1761"></label>
+          <label><input type="radio" name="avatar" value="profile pictures/IMG_1762.jpeg"><img class="pd-av-img" src="profile pictures/IMG_1762.jpeg" alt="Profile picture IMG_1762"></label>
+        </div>
       </div>
       <div class="pd-field">
         <label for="pd-theme">Appearance</label>
@@ -566,7 +617,7 @@
     <div class="pd-card">
       <h2>Your PurrDeviceAcc</h2>
       <div class="pd-preview">
-        <div class="pd-preview-av" id="pd-prev-av">&#128062;</div>
+        <div class="pd-preview-av" id="pd-prev-av"><img src="profile pictures/IMG_1756.jpeg" alt="Selected profile picture"></div>
         <div>
           <div class="pd-preview-name" id="pd-prev-name">Guest</div>
           <div class="pd-preview-bio" id="pd-prev-bio"></div>
@@ -586,16 +637,21 @@
       var $ = function (id) { return document.getElementById(id); };
       var name = $('pd-name'), bio = $('pd-bio'), theme = $('pd-theme'), status = $('pd-status');
       var avatars = document.querySelectorAll('input[name="avatar"]');
+      var DEFAULT_AVATAR = 'profile pictures/IMG_1756.jpeg';
       if (!A.storageWorks()) $('pd-warn').style.display = 'block';
 
       function chosenAvatar() { for (var i = 0; i < avatars.length; i++) if (avatars[i].checked) return avatars[i].value; return ''; }
       function setAvatar(v) { for (var i = 0; i < avatars.length; i++) avatars[i].checked = (avatars[i].value === v); }
+      function renderAvatarPreview(src) {
+        var targetSrc = src || DEFAULT_AVATAR;
+        $('pd-prev-av').innerHTML = '<img src="' + targetSrc + '" alt="Selected profile picture">';
+      }
       function counts() { $('pd-name-n').textContent = name.value.length; $('pd-bio-n').textContent = bio.value.length; }
       function fmt(iso) { try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
 
       function render() {
         var p = A.getProfile();
-        $('pd-prev-av').textContent = (p && p.avatar) || '\uD83D\uDC3E';
+        renderAvatarPreview(p && p.avatar);
         $('pd-prev-name').textContent = (p && p.name) || 'Guest';
         $('pd-prev-bio').textContent = (p && p.bio) || '';
         $('pd-prev-meta').textContent = p ? ('Saved on this device only \u00B7 created ' + fmt(p.createdAt) + ' \u00B7 updated ' + fmt(p.updatedAt)) : 'Not saved yet';
