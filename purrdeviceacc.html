@@ -644,14 +644,14 @@
       function setAvatar(v) { for (var i = 0; i < avatars.length; i++) avatars[i].checked = (avatars[i].value === v); }
       function renderAvatarPreview(src) {
         var targetSrc = src || DEFAULT_AVATAR;
-        $('pd-prev-av').innerHTML = '<img src="' + targetSrc + '" alt="Selected profile picture">';
+        $('pd-prev-av').innerHTML = '<img src="' + encodeURI(targetSrc) + '" alt="Selected profile picture">';
       }
       function counts() { $('pd-name-n').textContent = name.value.length; $('pd-bio-n').textContent = bio.value.length; }
       function fmt(iso) { try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
 
       function render() {
         var p = A.getProfile();
-        renderAvatarPreview(p && p.avatar);
+        renderAvatarPreview(A.avatarSrc(p));
         $('pd-prev-name').textContent = (p && p.name) || 'Guest';
         $('pd-prev-bio').textContent = (p && p.bio) || '';
         $('pd-prev-meta').textContent = p ? ('Saved on this device only \u00B7 created ' + fmt(p.createdAt) + ' \u00B7 updated ' + fmt(p.updatedAt)) : 'Not saved yet';
@@ -659,7 +659,7 @@
       function load() {
         var p = A.getProfile();
         name.value = (p && p.name) || ''; bio.value = (p && p.bio) || '';
-        setAvatar((p && p.avatar) || ''); theme.value = A.getTheme(); counts(); render();
+        setAvatar(A.avatarSrc(p)); theme.value = A.getTheme(); counts(); render();
       }
 
       name.addEventListener('input', counts); bio.addEventListener('input', counts);

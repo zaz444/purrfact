@@ -28,6 +28,15 @@
     btn.title = dark ? 'Light mode' : 'Dark mode';
   }
 
+  // Profile pictures live in the "profile pictures" folder (1:1 crops). Only those paths are accepted.
+  var PFP_RE = /^profile pictures\/[A-Za-z0-9_.\-]+\.(jpe?g|png|webp)$/i;
+  function avatarSrc(p) { var a = p && p.avatar; return (typeof a === 'string' && PFP_RE.test(a)) ? a : ''; }
+  // Older saves used a short emoji; keep showing those, but ignore anything else (e.g. a cut-off path).
+  function avatarEmoji(p) {
+    var a = p && p.avatar;
+    return (typeof a === 'string' && a && !avatarSrc(p) && a.length <= 8 && !/^profile/i.test(a)) ? a : '';
+  }
+
   function getProfile() {
     var raw = read(PROFILE_KEY);
     if (!raw) return null;
@@ -39,7 +48,7 @@
     var p = {
       name: String(data.name || '').trim().slice(0, 30),
       bio: String(data.bio || '').trim().slice(0, 160),
-      avatar: String(data.avatar || '').slice(0, 8),
+      avatar: PFP_RE.test(String(data.avatar || '')) ? String(data.avatar) : '',
       createdAt: old.createdAt || now,
       updatedAt: now
     };
@@ -49,16 +58,56 @@
   }
   function clearProfile() { var ok = remove(PROFILE_KEY); refreshNav(); return ok; }
 
+  // Small round profile picture in the top-right corner of every page (links to the profile page).
+  var corner = null;
+  var SILHOUETTE = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>';
+
+  function ensureCorner() {
+    if (corner && document.body.contains(corner)) return corner;
+    corner = document.createElement('a');
+    corner.className = 'pd-corner';
+    corner.href = 'purrdeviceacc.html';
+    var bar = document.querySelector('.datebar');
+    if (bar) { bar.appendChild(corner); }
+    else { corner.className += ' pd-corner-fixed'; document.body.appendChild(corner); }
+    return corner;
+  }
+
+  function renderCorner() {
+    var c = ensureCorner();
+    var p = getProfile();
+    var label = (p && p.name) ? ('Your PurrDeviceAcc profile: ' + p.name) : 'PurrDeviceAcc profile';
+    c.setAttribute('aria-label', label);
+    c.title = label;
+    while (c.firstChild) c.removeChild(c.firstChild);
+    var av = document.createElement('span');
+    av.className = 'pd-corner-av';
+    var src = avatarSrc(p), emoji = avatarEmoji(p);
+    if (src) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.onerror = function () { av.innerHTML = SILHOUETTE; };   // missing file -> neutral icon
+      img.src = encodeURI(src);
+      av.appendChild(img);
+    } else if (emoji) {
+      av.textContent = emoji;
+    } else {
+      av.innerHTML = SILHOUETTE;
+    }
+    c.appendChild(av);
+  }
+
   function refreshNav() {
     var link = document.querySelector('.mast-nav a[href$="purrdeviceacc.html"]');
-    if (!link) return;
     var p = getProfile();
-    link.textContent = (p && (p.name || p.avatar)) ? ((p.avatar ? p.avatar + ' ' : '') + (p.name ? p.name.slice(0, 14) : 'PurrDeviceAcc')) : 'PurrDeviceAcc';
+    if (link) link.textContent = (p && p.name) ? p.name.slice(0, 14) : 'PurrDeviceAcc';
+    if (document.body) renderCorner();
   }
 
   window.PurrDeviceAcc = {
     storageWorks: storageWorks, getProfile: getProfile, saveProfile: saveProfile, clearProfile: clearProfile,
-    getTheme: getTheme, setTheme: setTheme, refreshNav: refreshNav
+    getTheme: getTheme, setTheme: setTheme, refreshNav: refreshNav, avatarSrc: avatarSrc
   };
 
   applyTheme();                                  // runs in <head>, before first paint

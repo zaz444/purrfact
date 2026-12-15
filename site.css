@@ -87,3 +87,21 @@ html[data-theme="dark"] .pd-status { color:#7fd67f; }
 @media (max-width:760px) { .pd-card { padding:1.25rem; } }
 html[data-theme="dark"] .pd-btn.ghost { background:transparent; color:var(--ink3); border:1px solid var(--rule); }
 html[data-theme="dark"] .pd-btn.ghost:hover { background:transparent; color:var(--accent); border-color:var(--accent); }
+
+/* ── TOP-RIGHT PROFILE AVATAR (shows the saved profile picture) ── */
+.datebar { position:relative; padding-right:3.4rem; }
+.pd-corner {
+  position:absolute; top:0; right:0.35rem; width:36px; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  color:#ccc; text-decoration:none; z-index:5;
+}
+.pd-corner-av {
+  width:22px; height:22px; border-radius:50%; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  border:1.5px solid rgba(255,255,255,0.45); background:#2b2b2b;
+  font-size:12px; line-height:1;
+}
+.pd-corner-av img { width:100%; height:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; }
+.pd-corner:hover .pd-corner-av, .pd-corner:focus-visible .pd-corner-av { border-color:var(--accent); }
+.pd-corner:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.pd-corner-fixed { position:fixed; top:6px; right:8px; width:34px; height:34px; z-index:50; }
